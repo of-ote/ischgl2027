@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hsub{font-size:clamp(17px,3vw,22px);color:var(--mute);margin:8px 0 0}
 .dep{margin:20px 0 0;font-weight:600}
 .dep small{color:var(--mute);font-weight:500}
-.cd{display:flex;justify-content:center;gap:clamp(6px,2vw,14px);margin-top:14px}
+.cd{direction:ltr;display:flex;justify-content:center;gap:clamp(6px,2vw,14px);margin-top:14px}
 .u{background:var(--card);border-radius:20px;width:clamp(68px,18vw,104px);padding:10px 4px 6px;box-shadow:0 8px 22px #2c5a9a1f}
 .u b{display:block;font:900 clamp(30px,7vw,50px)/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--glacier)}
 .u span{font-size:14px;color:var(--mute);font-weight:600}
@@ -116,7 +116,8 @@ li.key .t,li.key b{color:var(--berry)}
 /* rows (transfers / flights) */
 .rows{display:grid;gap:12px}
 details.row{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 6px 18px #2c5a9a10;overflow:hidden}
-details.row summary{list-style:none;display:grid;grid-template-columns:76px minmax(0,1fr) 40px;gap:12px;align-items:center;padding:16px;cursor:pointer}
+details.row summary{list-style:none;display:block;cursor:pointer}
+.sm{display:grid;grid-template-columns:76px minmax(0,1fr) 40px;gap:12px;align-items:center;padding:16px;width:100%}
 details.row summary::-webkit-details-marker{display:none}
 .dt{border-inline-end:2px solid var(--line);text-align:center;font-family:var(--serif);font-weight:900;font-size:20px;line-height:1.2}
 .dt small{display:block;font-family:Rubik,sans-serif;font-weight:500;color:var(--mute);font-size:15px}
@@ -126,7 +127,7 @@ details.row summary::-webkit-details-marker{display:none}
 details[open] .tg{transform:rotate(180deg)}
 .more{padding:0 16px 16px;color:var(--ink)}
 .more ul{margin:0;padding-inline-start:20px}
-.fl summary{grid-template-columns:minmax(0,1fr) 40px}
+.fl .sm{grid-template-columns:minmax(0,1fr) 40px}
 .fl .k{color:var(--mute);font-weight:600;font-size:15px}
 .fl .route{font-family:var(--serif);font-weight:900;font-size:clamp(24px,4.6vw,30px);margin:4px 0}
 .fl .tm{font-weight:600;font-variant-numeric:tabular-nums}
@@ -339,14 +340,14 @@ dialog#packD::backdrop{background:#0a1426aa}
   <h2>🚙 נסיעות ולוגיסטיקה</h2>
   <p class="lead">לחיצה על שורה פותחת את כל הפרטים</p>
   <div class="rows">
-    <details class="row"><summary><div class="dt">19/01<small>שלישי</small></div><div class="rt"><b>✈️ נחיתה בציריך ← השכרת רכב</b><small>שדה התעופה ZRH · 08:40</small></div><span class="tg">▼</span></summary>
+    <details class="row"><summary><div class="sm"><div class="dt">19/01<small>שלישי</small></div><div class="rt"><b>✈️ נחיתה בציריך ← השכרת רכב</b><small>שדה התעופה ZRH · 08:40</small></div><span class="tg">▼</span></div></summary>
       <div class="more"><ul><li>רכב 4x4 מרווח לשישה עם מזוודות, עם צמיגי חורף</li><li>השכרה 985 CHF (3,800 ₪) · ביטוח מחברה ישראלית $8 ליום (133 ₪)</li><li>שרשראות שלג: לא מתוכנן, בכפוף לתנאי הדרך ולחוק</li></ul></div></details>
-    <details class="row"><summary><div class="dt">19/01<small>שלישי</small></div><div class="rt"><b>שדה התעופה ציריך ← Trofana Alpin</b><small>רכב · כ־3 שעות, תלוי בשלג</small></div><span class="tg">▼</span></summary>
+    <details class="row"><summary><div class="sm"><div class="dt">19/01<small>שלישי</small></div><div class="rt"><b>שדה התעופה ציריך ← Trofana Alpin</b><small>רכב · כ־3 שעות, תלוי בשלג</small></div><span class="tg">▼</span></div></summary>
       <div class="more"><ul><li>אגרות כבישים בדרך – תקציב 150 ₪ · דלק 350 ₪</li><li>בדרך עוצרים בחנות ההשכרה: Ischgl Rent Shop Zentrum, Dorfstraße 52 (08:00–18:00)</li><li>צ׳ק אין במלון מ־15:00 – לבקש כרטיס אורח</li></ul>
       <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Zurich+Airport&destination=Trofana+Alpin+Ischgl">📍 מסלול במפה</a></div></details>
-    <details class="row"><summary><div class="dt">20–22/01<small>רביעי–שישי</small></div><div class="rt"><b>המלון ← הרכבלים ובית הספר לסקי</b><small>ברגל · מרכז אישגל</small></div><span class="tg">▼</span></summary>
+    <details class="row"><summary><div class="sm"><div class="dt">20–22/01<small>רביעי–שישי</small></div><div class="rt"><b>המלון ← הרכבלים ובית הספר לסקי</b><small>ברגל · מרכז אישגל</small></div><span class="tg">▼</span></div></summary>
       <div class="more"><ul><li>09:30 הדרכה פרטית לאילון (עד 11:00)</li><li>הדרכה קבוצתית לתמר וליונתן – 4 שעות</li><li>הרכב נשאר בחניית המלון</li></ul></div></details>
-    <details class="row"><summary><div class="dt">23/01<small>שבת</small></div><div class="rt"><b>Trofana Alpin ← שדה התעופה ציריך</b><small>רכב · כ־3 שעות · החזרת רכב לפני טיסת 22:45</small></div><span class="tg">▼</span></summary>
+    <details class="row"><summary><div class="sm"><div class="dt">23/01<small>שבת</small></div><div class="rt"><b>Trofana Alpin ← שדה התעופה ציריך</b><small>רכב · כ־3 שעות · החזרת רכב לפני טיסת 22:45</small></div><span class="tg">▼</span></div></summary>
       <div class="more"><ul><li>צ׳ק אאוט עד 11:00, המזוודות ברכב</li><li>החזרת ציוד בחנות עד 18:00</li><li>לתדלק לפני החזרת הרכב בשדה</li></ul>
       <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Trofana+Alpin+Ischgl&destination=Zurich+Airport">📍 מסלול במפה</a></div></details>
   </div>
@@ -356,9 +357,9 @@ dialog#packD::backdrop{background:#0a1426aa}
   <h2>✈️ טיסות</h2>
   <p class="lead">SWISS · 6 נוסעים · 3 מזוודות · לחיצה על כרטיס פותחת פרטים</p>
   <div class="rows">
-    <details class="row fl"><summary><div><div class="k">הלוך · שלישי 19/01 <span class="ok">הוזמן</span></div><div class="route">תל אביב ← ציריך</div><div class="tm">05:20 ← 08:40 · 4:20 שעות · ישירה</div></div><span class="tg">▼</span></summary>
+    <details class="row fl"><summary><div class="sm"><div><div class="k">הלוך · שלישי 19/01 <span class="ok">הוזמן</span></div><div class="route">תל אביב ← ציריך</div><div class="tm">05:20 ← 08:40 · 4:20 שעות · ישירה</div></div><span class="tg">▼</span></div></summary>
       <div class="more"><ul><li>TLV → ZRH</li><li>3 מזוודות הלוך וחזור</li><li>מחיר כולל לשישה נוסעים, הלוך וחזור: $2,353 (כ־7,826 ₪)</li></ul></div></details>
-    <details class="row fl"><summary><div><div class="k">חזור · שבת 23/01 <span class="ok">הוזמן</span></div><div class="route">ציריך ← תל אביב</div><div class="tm">22:45 ← 03:35 (24/01) · 3:50 שעות · ישירה</div></div><span class="tg">▼</span></summary>
+    <details class="row fl"><summary><div class="sm"><div><div class="k">חזור · שבת 23/01 <span class="ok">הוזמן</span></div><div class="route">ציריך ← תל אביב</div><div class="tm">22:45 ← 03:35 (24/01) · 3:50 שעות · ישירה</div></div><span class="tg">▼</span></div></summary>
       <div class="more"><ul><li>ZRH → TLV</li><li>נחיתה ביום ראשון 24/01 בלילה</li></ul></div></details>
   </div>
 </div></section>
