@@ -252,6 +252,32 @@ dialog#packD::backdrop{background:#0a1426aa}
 .toast button{border:0;background:var(--berry);color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700}
 .note{color:var(--mute);font-size:14px;text-align:center;margin-top:10px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-weight:600;color:var(--mute)}}
+
+/* responsive: desktop */
+.btns{display:grid;gap:10px;margin-top:16px}.btns .btn{margin-top:0}
+.eq th,.eq td{padding-inline:3px}
+@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr)}.pin{display:none}.eq{font-size:14px}}
+@media(min-width:1000px){
+ .wrap{max-width:1240px}
+ .calg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+ .calg .dayp{margin-top:0;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+ .c{min-height:84px}
+ .btns{grid-template-columns:1fr 1fr}
+ #drives .rows{grid-template-columns:1fr 1fr;align-items:start}
+ #flights .rows{grid-template-columns:1fr 1fr;align-items:start}
+ #actList{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+ #actList .act:nth-child(2){border-top:0}
+ .bud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
+ .bud .tot{margin-bottom:10px}.bud .minis{margin-bottom:0}
+ .cl{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+ .cl li:nth-child(2){border-top:0}
+ .pb{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:start}
+ .pb .side{position:sticky;top:86px;max-height:calc(100vh - 100px);overflow:auto;padding:2px}
+ .ovr{padding:4px 0}
+ .pb .ppl{grid-template-columns:1fr 1fr}
+ .hero h1{font-size:96px}
+}
+@media(min-width:1000px) and (max-height:700px){.calg .dayp{position:static;max-height:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -304,6 +330,7 @@ dialog#packD::backdrop{background:#0a1426aa}
 <section class="s" id="calendar"><div class="wrap">
   <h2>📅 לוח שנה</h2>
   <p class="lead">ינואר 2027 · לחיצה על יום פותחת את התוכנית שלו</p>
+  <div class="calg">
   <div class="card">
     <div class="mh">ינואר 2027</div>
     <div class="grid" id="days"></div>
@@ -314,6 +341,7 @@ dialog#packD::backdrop{background:#0a1426aa}
     <h3 id="dTitle"></h3>
     <p class="dsub" id="dSub"></p>
     <ol class="ev" id="dEv"></ol>
+  </div>
   </div>
 </div></section>
 
@@ -330,8 +358,8 @@ dialog#packD::backdrop{background:#0a1426aa}
         <span class="hl">⭐ 4 כוכבים</span><span>🛏️ 2 חדרים לשישה</span><span>🍽️ חצי פנסיון</span><span>🧖 ספא וסאונות</span><span>🅿️ חניה</span><span>🎿 קרוב לחנות ההשכרה</span><span>🎫 כרטיס אורח לסקי פס VIP</span><span>🕒 צ׳ק אין 15:00 · צ׳ק אאוט 11:00</span>
       </div>
       <p class="mute" style="margin:12px 0 0">Bachweg 14, Ischgl · €4,964 · כ־17,721 ₪</p>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Trofana+Alpin+Ischgl">📍 פתח במפה</a>
-      <a class="btn alt" href="https://www.tyrol.com/book-your-holiday/hotels/a-trofana-alpin">דף המלון באתר טירול</a>
+      <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Trofana+Alpin+Ischgl">📍 פתח במפה</a>
+      <a class="btn alt" href="https://www.tyrol.com/book-your-holiday/hotels/a-trofana-alpin">דף המלון באתר טירול</a></div>
     </div>
   </div>
 </div></section>
@@ -345,7 +373,7 @@ dialog#packD::backdrop{background:#0a1426aa}
     <details class="row"><summary><div class="sm"><div class="dt">19/01<small>שלישי</small></div><div class="rt"><b>שדה התעופה ציריך ← Trofana Alpin</b><small>רכב · כ־3 שעות, תלוי בשלג</small></div><span class="tg">▼</span></div></summary>
       <div class="more"><ul><li>אגרות כבישים בדרך – תקציב 150 ₪ · דלק 350 ₪</li><li>בדרך עוצרים בחנות ההשכרה: Ischgl Rent Shop Zentrum, Dorfstraße 52 (08:00–18:00)</li><li>צ׳ק אין במלון מ־15:00 – לבקש כרטיס אורח</li></ul>
       <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Zurich+Airport&destination=Trofana+Alpin+Ischgl">📍 מסלול במפה</a></div></details>
-    <details class="row"><summary><div class="sm"><div class="dt">20–22/01<small>רביעי–שישי</small></div><div class="rt"><b>המלון ← הרכבלים ובית הספר לסקי</b><small>ברגל · מרכז אישגל</small></div><span class="tg">▼</span></div></summary>
+    <details class="row"><summary><div class="sm"><div class="dt"><span dir="ltr" style="white-space:nowrap;font-size:17px">20–22/01</span><small>רביעי–שישי</small></div><div class="rt"><b>המלון ← הרכבלים ובית הספר לסקי</b><small>ברגל · מרכז אישגל</small></div><span class="tg">▼</span></div></summary>
       <div class="more"><ul><li>09:30 הדרכה פרטית לאילון (עד 11:00)</li><li>הדרכה קבוצתית לתמר וליונתן – 4 שעות</li><li>הרכב נשאר בחניית המלון</li></ul></div></details>
     <details class="row"><summary><div class="sm"><div class="dt">23/01<small>שבת</small></div><div class="rt"><b>Trofana Alpin ← שדה התעופה ציריך</b><small>רכב · כ־3 שעות · החזרת רכב לפני טיסת 22:45</small></div><span class="tg">▼</span></div></summary>
       <div class="more"><ul><li>צ׳ק אאוט עד 11:00, המזוודות ברכב</li><li>החזרת ציוד בחנות עד 18:00</li><li>לתדלק לפני החזרת הרכב בשדה</li></ul>
@@ -397,11 +425,11 @@ dialog#packD::backdrop{background:#0a1426aa}
     </div>
     <div class="card">
       <h3>🎿 השכרת ציוד <span class="p">2,567 ₪</span></h3>
-      <table class="stack">
+      <table class="eq">
         <thead><tr><th>מי</th><th>מגלשיים</th><th>מגפיים</th><th>קסדה</th></tr></thead>
         <tbody>
         <tr><td>עמית</td><td>Diamond</td><td>יש</td><td>יש</td></tr>
-        <tr><td>מושיק</td><td>Gold או מקביל</td><td>השכרה</td><td>יש</td></tr>
+        <tr><td>מושיק</td><td>Gold</td><td>השכרה</td><td>יש</td></tr>
         <tr><td>תמר</td><td>נוער</td><td>השכרה</td><td>השכרה</td></tr>
         <tr><td>יונתן</td><td>נוער</td><td>השכרה</td><td>השכרה</td></tr>
         <tr><td>אילון</td><td>ילדים</td><td>השכרה</td><td>השכרה</td></tr>
@@ -430,11 +458,11 @@ dialog#packD::backdrop{background:#0a1426aa}
 <section class="s" id="budget"><div class="wrap">
   <h2>💰 תקציב</h2>
   <p class="lead">רק הטיסות הוזמנו; השאר הצעות מחיר ואומדנים</p>
-  <div class="card">
-    <div class="tot"><b>43,426 ₪</b><span>לכל המשפחה · 7,238 ₪ בממוצע לאדם</span></div>
-    <div class="minis"><div><b>7,826 ₪</b><span>שולם</span></div><div><b>35,600 ₪</b><span>יתרה</span></div><div><b>45,000 ₪</b><span>יעד עם רזרבה</span></div></div>
-    <div class="bars" id="bars"></div>
-    <p class="mute" style="margin-top:16px">שערים: אירו 3.57 ₪ · דולר 3.326 ₪ · פרנק 3.86 ₪</p>
+  <div class="card bud">
+    <div class="bl"><div class="tot"><b>43,426 ₪</b><span>לכל המשפחה · 7,238 ₪ בממוצע לאדם</span></div>
+    <div class="minis"><div><b>7,826 ₪</b><span>שולם</span></div><div><b>35,600 ₪</b><span>יתרה</span></div><div><b>45,000 ₪</b><span>יעד עם רזרבה</span></div></div></div>
+    <div class="brs"><div class="bars" id="bars"></div>
+    <p class="mute" style="margin-top:16px">שערים: אירו 3.57 ₪ · דולר 3.326 ₪ · פרנק 3.86 ₪</p></div>
   </div>
 </div></section>
 
@@ -453,12 +481,12 @@ dialog#packD::backdrop{background:#0a1426aa}
 <dialog id="packD" aria-labelledby="pT">
   <div class="ph"><div class="wrap"><h2 id="pT">🎒 רשימת אריזה</h2><button class="x" id="closePack" type="button" aria-label="סגירה">×</button></div></div>
   <div class="wrap pb">
-    <div class="pcard">
+    <div class="side"><div class="pcard">
       <div class="ovh"><h3>📊 סקירת המשפחה</h3><span id="allCnt"></span></div>
       <div class="big"><i id="allBar" style="display:block;height:100%;border-radius:99px"></i></div>
       <div id="ov"></div>
     </div>
-    <div class="ppl" id="ppl" role="toolbar" aria-label="של מי הרשימה"></div>
+    <div class="ppl" id="ppl" role="toolbar" aria-label="של מי הרשימה"></div></div>
     <div class="pcard">
       <div class="lh"><span class="e" id="lE"></span><h3 id="gTitle"></h3><span class="cnt" id="gProg"></span></div>
       <div class="prg"><span>התקדמות</span><b id="gPct"></b></div>
