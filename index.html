@@ -285,6 +285,24 @@ dialog#packD::backdrop{background:#0a1426aa}
  .hero h1{font-size:96px}
 }
 @media(min-width:1000px) and (max-height:700px){.calg .dayp{position:static;max-height:none}}
+
+/* weather */
+.wx{display:grid;gap:16px}
+@media (min-width:1000px){.wx{grid-template-columns:1fr 1fr}.wx .wk{grid-column:1/-1}}
+.now{display:flex;align-items:center;gap:16px}
+.now .ic{font-size:56px;line-height:1}
+.now .t{font-size:44px;font-weight:800;line-height:1;direction:ltr}
+.now .where{font-weight:700;color:var(--mute);font-size:15px}
+.now .d{color:var(--mute);font-size:15px;margin-top:4px}
+.wchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wchips span{background:var(--sky2);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.days7{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(88px,1fr);gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.d7{scroll-snap-align:start;text-align:center;background:var(--sky2);border-radius:18px;padding:10px 6px;border:2px solid transparent}
+.d7.trip{border-color:var(--glacier);background:light-dark(#e3f0ff,#16315c)}
+.d7 .n{font-weight:700;font-size:14px}.d7 .e{font-size:30px;margin:4px 0}
+.d7 .tt{font-weight:700;direction:ltr;font-size:15px}.d7 .tt small{color:var(--mute);font-weight:500}
+.d7 .sn{font-size:13px;color:var(--glacier);font-weight:700;min-height:18px;margin-top:2px}
+.wnote{color:var(--mute);font-size:14px;margin:10px 0 0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -329,7 +347,7 @@ dialog#packD::backdrop{background:#0a1426aa}
 
 <div class="bar"><div class="wrap">
   <nav aria-label="ניווט">
-    <a href="#calendar">📅 לוח שנה</a><a href="#hotel">🏨 מלון</a><a href="#drives">🚙 נסיעות</a><a href="#flights">✈️ טיסות</a><a href="#ski">🎿 סקי</a><a href="#acts">🎯 פעילויות</a><a href="#walks">🚶‍♀️ טיולים</a><a href="#budget">💰 תקציב</a><a href="#close">📋 לסגירה</a>
+    <a href="#calendar">📅 לוח שנה</a><a href="#weather">❄️ מזג אוויר</a><a href="#hotel">🏨 מלון</a><a href="#drives">🚙 נסיעות</a><a href="#flights">✈️ טיסות</a><a href="#ski">🎿 סקי</a><a href="#acts">🎯 פעילויות</a><a href="#walks">🚶‍♀️ טיולים</a><a href="#budget">💰 תקציב</a><a href="#close">📋 לסגירה</a>
   </nav>
   <button class="pack" id="openPack" type="button">🎒 רשימת אריזה <small id="packPct"></small></button>
 </div></div>
@@ -350,6 +368,24 @@ dialog#packD::backdrop{background:#0a1426aa}
     <p class="dsub" id="dSub"></p>
     <ol class="ev" id="dEv"></ol>
   </div>
+  </div>
+</div></section>
+
+<section class="s" id="weather"><div class="wrap">
+  <h2>❄️ מזג אוויר ושלג באישגל</h2>
+  <p class="lead" id="wxLead">תחזית חיה · מתעדכנת בכל כניסה לאתר</p>
+  <div class="wx">
+    <div class="card" id="wxVil"><div class="now"><div class="ic">⏳</div><div><div class="where">בכפר · 1,377 מ׳</div><div class="d">טוען…</div></div></div></div>
+    <div class="card" id="wxMt"><div class="now"><div class="ic">⏳</div><div><div class="where">על ההר · אידאלפ 2,300 מ׳</div><div class="d">טוען…</div></div></div></div>
+    <div class="card wk">
+      <h3 id="wkTitle" style="margin-top:0">התחזית לימים הקרובים · על ההר</h3>
+      <div class="days7" id="days7"></div>
+      <p class="wnote" id="wxNote"></p>
+      <div class="btns" style="grid-template-columns:1fr 1fr">
+        <a class="btn" href="https://www.ischgl.com/en/winter/snow-report">דוח שלג רשמי</a>
+        <a class="btn alt" href="https://www.ischgl.com/en/plan-your-trip/webcams">מצלמות מההר</a>
+      </div>
+    </div>
   </div>
 </div></section>
 
@@ -715,6 +751,46 @@ dlg.addEventListener('cancel',e=>{e.preventDefault();closePack()});
 if(location.hash==='#pack')openPack();
 drawPack();
 }
+</script>
+<script>
+/* weather – Open-Meteo, free, no key */
+(()=>{
+const W={0:['☀️','בהיר'],1:['🌤️','בהיר ברובו'],2:['⛅','מעונן חלקית'],3:['☁️','מעונן'],45:['🌫️','ערפל'],48:['🌫️','ערפל קפוא'],
+51:['🌦️','טפטוף'],53:['🌦️','טפטוף'],55:['🌧️','טפטוף כבד'],56:['🌧️','טפטוף קפוא'],57:['🌧️','טפטוף קפוא'],
+61:['🌧️','גשם קל'],63:['🌧️','גשם'],65:['🌧️','גשם כבד'],66:['🌧️','גשם קפוא'],67:['🌧️','גשם קפוא'],
+71:['🌨️','שלג קל'],73:['🌨️','שלג'],75:['❄️','שלג כבד'],77:['🌨️','גרגרי שלג'],80:['🌦️','ממטרים'],81:['🌧️','ממטרים'],82:['⛈️','ממטרים חזקים'],
+85:['🌨️','ממטרי שלג'],86:['❄️','ממטרי שלג כבדים'],95:['⛈️','סופת רעמים'],96:['⛈️','סופת ברד'],99:['⛈️','סופת ברד']};
+const w=c=>W[c]||['🌡️',''];
+const DN=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const T=v=>'<bdi dir="ltr">'+Math.round(v)+'°</bdi>';
+const base='https://api.open-meteo.com/v1/forecast?latitude=47.0128&longitude=10.2914&timezone=Europe%2FVienna';
+const q=e=>fetch(base+'&elevation='+e+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,snow_depth&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum&forecast_days=16').then(r=>{if(!r.ok)throw 0;return r.json()});
+function now(el,where,d){
+  const c=d.current,[e,t]=w(c.weather_code);
+  const sd=c.snow_depth!=null?Math.round(c.snow_depth*100):null;
+  el.innerHTML=`<div class="now"><div class="ic">${e}</div><div><div class="where">${where}</div><div class="t">${T(c.temperature_2m)}</div><div class="d">${t} · מרגיש כמו ${T(c.apparent_temperature)}</div></div></div>
+  <div class="wchips"><span>💨 רוח ${Math.round(c.wind_speed_10m)} קמ״ש</span>${sd!=null?`<span>❄️ שלג על הקרקע ${sd} ס״מ</span>`:''}<span>🌨️ שלג חדש היום ${(d.daily.snowfall_sum[0]||0).toFixed(0)} ס״מ</span></div>`;
+}
+function week(d){
+  const dl=d.daily,box=document.getElementById('days7');
+  const trip=dl.time.map((t,i)=>[t,i]).filter(([t])=>t>='2027-01-19'&&t<='2027-01-23');
+  let idx=trip.length?trip.map(x=>x[1]):dl.time.slice(0,7).map((_,i)=>i);
+  document.getElementById('wkTitle').textContent=trip.length?'התחזית לימי החופשה · על ההר':'התחזית לימים הקרובים · על ההר';
+  box.innerHTML=idx.map(i=>{const dt=new Date(dl.time[i]+'T12:00'),[e]=w(dl.weather_code[i]),sn=dl.snowfall_sum[i];
+    const isTrip=dl.time[i]>='2027-01-19'&&dl.time[i]<='2027-01-23';
+    return `<div class="d7${isTrip?' trip':''}"><div class="n">${i===0?'היום':DN[dt.getDay()]+' '+dt.getDate()+'/'+(dt.getMonth()+1)}</div><div class="e">${e}</div><div class="tt">${T(dl.temperature_2m_max[i])} <small>${T(dl.temperature_2m_min[i])}</small></div><div class="sn">${sn>=0.5?'❄️ '+Math.round(sn)+' ס״מ':''}</div></div>`}).join('');
+  const total=idx.reduce((a,i)=>a+(dl.snowfall_sum[i]||0),0);
+  document.getElementById('wxNote').textContent=(trip.length?'':'כשיישארו פחות משבועיים לטיסה תופיע כאן התחזית לימי החופשה עצמם. ')+(total>=1?`צפוי שלג חדש של כ־${Math.round(total)} ס״מ בימים האלה.`:'');
+}
+Promise.all([q(1377),q(2300)]).then(([v,m])=>{
+  now(document.getElementById('wxVil'),'בכפר · 1,377 מ׳',v);
+  now(document.getElementById('wxMt'),'על ההר · אידאלפ 2,300 מ׳',m);
+  week(m);
+}).catch(()=>{
+  for(const id of ['wxVil','wxMt'])document.querySelector('#'+id+' .d').textContent='לא הצלחנו לטעון את התחזית כרגע';
+  document.getElementById('wxNote').textContent='אפשר לבדוק בדוח השלג הרשמי או במצלמות.';
+});
+})();
 </script>
 </body>
 </html>
