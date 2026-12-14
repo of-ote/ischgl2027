@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חופשת סקי אישגל 2027</title>
+<meta name="claude:search" content="אתר תכנון לחופשת סקי משפחתית באלפים: שעון ספירה לאחור, לוח שנה צבעוני, כרטיסי מלון, נסיעות וטיסות, פעילויות, רעיונות לטיולים למי שלא גולש, תקציב, רשימת דברים שנשאר לסגור ורשימת אריזה נפרדת לכל בן משפחה. עיצוב חורפי עם הרים מושלגים, שלג יורד ורכבלים, בסגנון יומן מסע משפחתי.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f7fc,#0a1426);--ink:light-dark(#142238,#e8f0fc);--mute:light-dark(#5d6d84,#9db0cb);
+--card:light-dark(#ffffff,#12213b);--soft:light-dark(#edf3fa,#1a2c4b);--line:light-dark(#dfe8f2,#25395c);
+--sky1:light-dark(#bfdcf8,#0b1d3d);--sky2:light-dark(#e4f0fb,#13284d);--snow:light-dark(#ffffff,#d6e2f2);--snow2:light-dark(#dbe9f7,#a9bcd6);--far:light-dark(#a9c8ea,#2b4673);
+--glacier:#2c7be0;--pine:#2f8a63;--berry:#e3456f;--spa:#7d5cf0;--gold:#c48a1c;--slate:#5c6a80;
+--serif:"Frank Ruhl Libre",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:max(16px,4vw)}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,var(--sky1),var(--sky2) 60%,var(--bg));text-align:center;overflow:hidden;padding-top:clamp(28px,6vw,60px)}
+.kick{color:var(--mute);font-weight:600;font-size:16px}
+.hero h1{font-size:clamp(46px,11vw,86px);font-weight:800;margin-top:6px;letter-spacing:-1px}
+.hero h1 span{font-family:var(--serif);font-weight:900;background:linear-gradient(120deg,var(--glacier),#35b8e6 50%,var(--spa));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hsub{font-size:clamp(17px,3vw,22px);color:var(--mute);margin:8px 0 0}
+.dep{margin:20px 0 0;font-weight:600}
+.dep small{color:var(--mute);font-weight:500}
+.cd{display:flex;justify-content:center;gap:clamp(6px,2vw,14px);margin-top:14px}
+.u{background:var(--card);border-radius:20px;width:clamp(68px,18vw,104px);padding:10px 4px 6px;box-shadow:0 8px 22px #2c5a9a1f}
+.u b{display:block;font:900 clamp(30px,7vw,50px)/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--glacier)}
+.u span{font-size:14px;color:var(--mute);font-weight:600}
+.status{font-family:var(--serif);font-weight:900;font-size:clamp(22px,4.4vw,32px);color:var(--pine);margin:18px 0 0}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.stats span{background:var(--card);border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 4px 14px #2c5a9a14}
+.fam{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:640px;margin:24px auto 0;position:relative;z-index:2}
+@media(max-width:520px){.fam{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}}
+.fam div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.fam i{font-style:normal;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:var(--c);box-shadow:0 6px 14px #0002}
+.fam b{font-size:16px;margin-top:4px}
+.fam small{color:var(--mute);font-size:13px;line-height:1.2}
+.mtn{display:block;width:100%;height:clamp(110px,22vw,210px);margin-top:-30px}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 3px #7aa6d6;opacity:.9;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(-40px,900px)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}html{scroll-behavior:auto}}
+
+/* nav */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-block:8px}
+.bar nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+.bar nav a{flex:none;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px;min-height:44px;display:flex;align-items:center;gap:5px}
+.bar nav a:hover{background:var(--soft)}
+.pack{flex:none;border:0;background:var(--card);border-radius:999px;padding:10px 16px;min-height:46px;font-weight:700;box-shadow:0 6px 18px #2c5a9a2a;display:flex;gap:6px;align-items:center}
+.pack small{background:var(--soft);border-radius:999px;padding:0 8px;font-size:14px}
+
+section.s{padding-block:clamp(30px,5vw,52px)}
+.s>.wrap>h2{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5.4vw,42px)}
+.lead{color:var(--mute);margin:6px 0 18px;font-size:18px}
+.card{background:var(--card);border-radius:28px;padding:clamp(16px,3.5vw,28px);box-shadow:0 10px 30px #2c5a9a14;border:1px solid var(--line)}
+
+/* calendar */
+.mh{font-family:var(--serif);font-weight:900;font-size:clamp(28px,5vw,36px);text-align:center;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{text-align:center;color:var(--mute);font-weight:600;padding-bottom:4px}
+.c{min-height:clamp(64px,13vw,96px);border-radius:16px;border:1px solid var(--line);background:var(--card);padding:6px 7px;display:flex;flex-direction:column;align-items:flex-start;text-align:start;font-size:12px;line-height:1.2;gap:2px;position:relative}
+.c b{font-size:clamp(16px,3vw,20px);font-weight:700}
+.c.past{opacity:.45}
+button.c{cursor:pointer}
+.c.k-ski{background:color-mix(in srgb,var(--glacier) 14%,var(--card));border-color:color-mix(in srgb,var(--glacier) 35%,var(--card))}
+.c.k-ski b,.c.k-ski .lb{color:var(--glacier)}
+.c.k-fly{background:color-mix(in srgb,var(--slate) 16%,var(--card));border-color:color-mix(in srgb,var(--slate) 40%,var(--card))}
+.c.k-mix{background:linear-gradient(135deg,color-mix(in srgb,var(--slate) 18%,var(--card)) 49%,color-mix(in srgb,var(--glacier) 16%,var(--card)) 51%);border-color:color-mix(in srgb,var(--glacier) 35%,var(--card))}
+.c.k-mix2{background:linear-gradient(135deg,color-mix(in srgb,var(--glacier) 16%,var(--card)) 49%,color-mix(in srgb,var(--slate) 18%,var(--card)) 51%);border-color:color-mix(in srgb,var(--glacier) 35%,var(--card))}
+.c .lb{margin-top:auto;font-weight:600}
+.c.sel{outline:3px solid var(--berry);outline-offset:1px}
+.c.today::after{content:"היום";position:absolute;top:6px;left:6px;background:var(--berry);color:#fff;border-radius:6px;padding:0 5px;font-size:11px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;border-top:2px dashed var(--line);margin-top:16px;padding-top:14px;font-weight:600}
+.leg span::before{content:"";display:inline-block;width:16px;height:16px;border-radius:5px;margin-inline-end:7px;vertical-align:-3px;background:var(--c)}
+.dayp{margin-top:18px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--glacier);border-color:var(--glacier);color:#fff}
+#dTitle{font-family:var(--serif);font-weight:900;font-size:30px}
+.dsub{color:var(--mute);margin:2px 0 8px;font-weight:600}
+ol.ev{list-style:none;margin:0;padding:0}
+ol.ev li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:12px 2px;border-top:1px dashed var(--line)}
+ol.ev li:first-child{border-top:0}
+.t{font-weight:700;color:var(--glacier);direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.ev b{display:block}
+.ev small{display:block;color:var(--mute);font-size:15px}
+.who{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.who em{font-style:normal;font-size:13px;font-weight:600;background:var(--soft);border-radius:999px;padding:1px 9px}
+li.key .t,li.key b{color:var(--berry)}
+
+/* hotel */
+.tl{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px}
+.pin{width:56px;height:56px;border-radius:18px;background:var(--glacier);color:#fff;display:grid;place-items:center;font-size:26px}
+.hcard{border-inline-start:6px solid var(--glacier)}
+.area{color:var(--glacier);font-weight:700}
+.hname{font-family:var(--serif);font-weight:900;font-size:clamp(28px,5vw,38px);margin:4px 0 8px;direction:ltr;text-align:right}
+.dates{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:20px;font-weight:600;margin-bottom:12px}
+.pill{background:var(--c,var(--glacier));color:#fff;border-radius:999px;padding:3px 14px;font-weight:700;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:6px 12px;font-weight:500;font-size:16px}
+.chips .hl{background:#fbefd5;border-color:#efd59a;color:#7a5410;font-weight:700}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;background:var(--c,var(--glacier));color:#fff;border-radius:999px;padding:12px;font-weight:700;margin-top:16px;min-height:48px}
+.btn.alt{background:var(--soft);color:var(--ink)}
+
+/* rows (transfers / flights) */
+.rows{display:grid;gap:12px}
+details.row{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 6px 18px #2c5a9a10;overflow:hidden}
+details.row summary{list-style:none;display:grid;grid-template-columns:76px minmax(0,1fr) 40px;gap:12px;align-items:center;padding:16px;cursor:pointer}
+details.row summary::-webkit-details-marker{display:none}
+.dt{border-inline-end:2px solid var(--line);text-align:center;font-family:var(--serif);font-weight:900;font-size:20px;line-height:1.2}
+.dt small{display:block;font-family:Rubik,sans-serif;font-weight:500;color:var(--mute);font-size:15px}
+.rt b{display:block;font-size:18px}
+.rt small{color:var(--mute);font-size:15px}
+.tg{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;transition:transform .2s}
+details[open] .tg{transform:rotate(180deg)}
+.more{padding:0 16px 16px;color:var(--ink)}
+.more ul{margin:0;padding-inline-start:20px}
+.fl summary{grid-template-columns:minmax(0,1fr) 40px}
+.fl .k{color:var(--mute);font-weight:600;font-size:15px}
+.fl .route{font-family:var(--serif);font-weight:900;font-size:clamp(24px,4.6vw,30px);margin:4px 0}
+.fl .tm{font-weight:600;font-variant-numeric:tabular-nums}
+.ok{background:var(--pine);color:#fff;font-size:13px;border-radius:999px;padding:2px 10px;font-weight:700;margin-inline-start:6px;vertical-align:2px}
+
+/* ski */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.two h3{font-size:21px;font-weight:800;margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.two h3 .p{margin-inline-start:auto;color:var(--berry);font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{padding:7px 4px;border-top:1px solid var(--line);text-align:start}
+th{color:var(--mute);border-top:0;font-size:14px}
+.mute{color:var(--mute);font-size:15px}
+
+/* activities */
+.act{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-top:2px dashed var(--line)}
+.act:first-of-type{border-top:0}
+.act .e{font-size:34px;text-align:center}
+.act b{display:block;font-size:18px}
+.act small{color:var(--mute);font-size:15px;display:block}
+.act .pr{font-weight:800;color:var(--gold);text-align:end;white-space:nowrap}
+.tip{background:#fdf3dc;border:1px solid #eed596;color:#5c430e;border-radius:22px;padding:16px 18px;margin-bottom:14px}
+:root[data-theme=dark] .tip{background:#2e2610;border-color:#5a4718;color:#f1dfae}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tip{background:#2e2610;border-color:#5a4718;color:#f1dfae}}
+
+
+/* non-ski ideas */
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:0 6px 18px #2c5a9a10;display:flex;flex-direction:column;gap:6px;border-top:6px solid var(--c)}
+.idea .top{display:flex;align-items:center;gap:10px}
+.idea .e{font-size:34px}
+.idea h3{font-size:20px;font-weight:800}
+.idea .tags{display:flex;flex-wrap:wrap;gap:6px}
+.idea .tags span{background:var(--soft);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+.idea p{margin:0}
+.idea .tp{color:var(--mute);font-size:15px}
+.idea a{margin-top:auto;font-weight:700;color:var(--c);padding-top:6px}
+
+/* budget */
+.tot{background:color-mix(in srgb,var(--pine) 12%,var(--card));border:1px solid color-mix(in srgb,var(--pine) 30%,var(--card));border-radius:24px;padding:20px;text-align:center;margin-bottom:14px}
+.tot b{display:block;font:900 clamp(40px,8vw,60px)/1.1 var(--serif);color:var(--pine)}
+.tot span{color:var(--mute);font-weight:600}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.minis div{background:var(--soft);border-radius:18px;padding:12px;text-align:center}
+.minis b{display:block;font:900 clamp(20px,4vw,28px)/1.2 var(--serif)}
+.minis span{font-size:14px;color:var(--mute);font-weight:600}
+.bars{display:grid;gap:12px}
+.br{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:600}
+@media(max-width:560px){.br{grid-template-columns:minmax(0,1fr) auto}.br .tr{grid-column:1/-1;order:3}}
+.tr{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.tr i{display:block;height:100%;border-radius:99px;background:var(--glacier)}
+.br.paid .tr i{background:var(--pine)}
+.br .v{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* to close */
+.cl{list-style:none;margin:0;padding:0}
+.cl li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px dashed var(--line)}
+.cl li:first-child{border-top:0}
+.cl input{width:24px;height:24px;accent-color:var(--pine);flex:none;margin-top:2px}
+.cl label{flex:1;cursor:pointer}
+.cl label b{font-weight:700}
+.cl .am{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cl li.done label,.cl li.done .am{text-decoration:line-through;color:var(--mute)}
+.clh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;margin-bottom:10px}
+footer{text-align:center;color:var(--mute);padding:20px 16px 40px;font-size:15px}
+
+/* packing dialog */
+dialog#packD{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--bg);color:var(--ink)}
+dialog#packD::backdrop{background:#0a1426aa}
+.ph{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.ph .wrap{display:flex;align-items:center;gap:10px;padding-block:10px}
+.ph h2{font-family:var(--serif);font-weight:900;font-size:26px;flex:1}
+.x{border:0;background:var(--card);width:46px;height:46px;border-radius:50%;font-size:22px;box-shadow:0 4px 12px #0002}
+.pb{padding-block:18px 40px}
+.pcard{background:var(--card);border-radius:28px;padding:clamp(16px,3.5vw,26px);box-shadow:0 10px 30px #2c5a9a14;margin-bottom:16px}
+.ovh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ovh h3{font-family:var(--serif);font-weight:900;font-size:28px;color:var(--berry)}
+.ovh span{margin-inline-start:auto;font-weight:700;color:var(--mute)}
+.ovr{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) 46px;gap:12px;align-items:center;padding:7px 0;font-weight:700}
+.ovr .pc{color:var(--mute)}
+.big{height:14px;border-radius:99px;background:var(--soft);overflow:hidden;margin-bottom:10px}
+.big i,.ovr .tr i{background:linear-gradient(90deg,#35b8e6,var(--glacier),var(--spa))}
+.ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:16px}
+.ppl button{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:12px 14px;min-height:60px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;box-shadow:0 6px 16px #2c5a9a12}
+.ppl .e{font-size:24px}
+.ppl small{margin-inline-start:auto;background:color-mix(in srgb,var(--berry) 14%,var(--card));color:var(--berry);border-radius:999px;padding:2px 10px;font-size:15px}
+.ppl button[aria-pressed=true]{background:linear-gradient(120deg,var(--glacier),#35b8e6);color:#fff;border-color:transparent;box-shadow:0 8px 20px #2c7be055}
+.ppl button[aria-pressed=true] small{background:#ffffff40;color:#fff}
+.lh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lh .e{font-size:36px}
+.lh h3{font-family:var(--serif);font-weight:900;font-size:clamp(28px,5vw,36px);color:var(--glacier)}
+.lh .cnt{margin-inline-start:auto;color:var(--mute);font-weight:600}
+.prg{display:flex;justify-content:space-between;margin:14px 0 6px;font-weight:600;color:var(--mute)}
+.prg b{color:var(--ink)}
+.track{position:relative;height:16px;border-radius:99px;background:var(--soft);margin:18px 6px 4px}
+.track .fill{position:absolute;inset-block:0;right:0;border-radius:99px;background:linear-gradient(270deg,#35b8e6,var(--glacier));transition:width .4s}
+.track .sk{position:absolute;top:50%;font-size:28px;transform:translate(50%,-62%);transition:right .4s}
+.track .end{position:absolute;left:-4px;top:50%;transform:translateY(-60%);font-size:24px}
+.addr{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+@media(max-width:520px){.addr input{flex:1 1 100%}.addr select{flex:1;max-width:none}}
+.addr input{flex:1;font:inherit;font-size:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:12px 16px;min-height:52px}
+.addr select{font:inherit;font-size:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:0 10px;min-height:52px;max-width:38%}
+.addr button{border:0;border-radius:18px;background:linear-gradient(120deg,#2fa58a,#5fc46b);color:#fff;font-weight:800;padding:0 20px;min-height:52px;white-space:nowrap}
+.filt{display:flex;gap:6px;overflow-x:auto;padding:8px 2px}
+.filt button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:44px;font-weight:600}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gh{font-weight:800;font-size:18px;margin:18px 4px 8px}
+.it{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--berry) 12%,var(--line));border-radius:20px;padding:10px 12px;margin-bottom:10px;min-height:64px}
+.it .ck{flex:none;width:36px;height:36px;border-radius:50%;border:2.5px solid #c9d3df;background:none;display:grid;place-items:center;font-size:18px;color:#fff}
+.it.done .ck{background:var(--pine);border-color:var(--pine)}
+.it .ie{font-size:24px;flex:none}
+.it .nm{flex:1;font-size:18px;font-weight:500}
+.it .nm small{display:block;color:var(--mute);font-size:14px}
+.it.done .nm{text-decoration:line-through;color:var(--mute)}
+.it .nm input{width:100%;font:inherit;font-size:16px;border:1px solid var(--glacier);border-radius:10px;padding:6px 8px;background:var(--bg);color:var(--ink)}
+.ib{flex:none;border:0;background:none;width:38px;height:40px;border-radius:50%;display:grid;place-items:center}
+.ib:hover{background:var(--soft)}
+.ib svg{width:22px;height:22px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib.ed svg{stroke:var(--glacier)}.ib.dl svg{stroke:var(--berry)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 8px 8px 18px;display:none;gap:10px;align-items:center;z-index:5;font-weight:600}
+.toast.on{display:flex}
+.toast button{border:0;background:var(--berry);color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700}
+.note{color:var(--mute);font-size:14px;text-align:center;margin-top:10px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-weight:600;color:var(--mute)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="kick">המסע המשפחתי · חורף 2027</div>
+    <h1>אישגל <span>2027</span></h1>
+    <p class="hsub">19–23 בינואר · 5 ימים · 4 לילות · 6 נוסעים</p>
+    <p class="dep">⏳ <span id="cdLbl">המראה מנתב״ג · 19 בינואר 05:20</span></p>
+    <div class="cd">
+      <div class="u"><b id="cdD">--</b><span>ימים</span></div>
+      <div class="u"><b id="cdH">--</b><span>שעות</span></div>
+      <div class="u"><b id="cdM">--</b><span>דקות</span></div>
+      <div class="u"><b id="cdS">--</b><span>שניות</span></div>
+    </div>
+    <p class="status" id="status">⛷️ עוד קצת ועולים על המגלשיים ❄️</p>
+    <div class="stats"><span>🎿 5 ימי גלישה</span><span>🏨 מלון אחד</span><span>✈️ 2 טיסות</span><span>🚙 2 נסיעות ברכב</span></div>
+    <div class="fam">
+      <div><i style="--c:#cfe3fb">⛷️</i><b>עמית</b><small>סקי</small></div>
+      <div><i style="--c:#dcd3fb">👴</i><b>מושיק</b><small>סקי</small></div>
+      <div><i style="--c:#fbd3df">🚠</i><b>רויטל</b><small>רכבלים וספא</small></div>
+      <div><i style="--c:#cfeedd">👧</i><b>תמר</b><small>הדרכה קבוצתית</small></div>
+      <div><i style="--c:#fbe6c2">👦</i><b>יונתן</b><small>הדרכה קבוצתית</small></div>
+      <div><i style="--c:#c8eef6">🧒</i><b>אילון</b><small>הדרכה פרטית</small></div>
+    </div>
+  </div>
+  <svg class="mtn" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150 L90 80 L170 120 L270 30 L370 110 L460 60 L560 130 L680 20 L790 105 L880 60 L1000 110 V200 H0Z" fill="var(--far)" opacity=".55"/>
+    <path d="M0 185 C110 140 190 100 290 90 C370 110 420 145 510 148 C590 110 650 72 730 70 C810 98 880 138 1000 140 V200 H0Z" fill="var(--snow)"/>
+    <path d="M290 90 C318 112 310 138 280 160 C330 146 368 138 398 138 C360 118 332 102 290 90Z M730 70 C758 98 750 126 712 152 C770 136 810 128 842 124 C802 100 772 82 730 70Z" fill="var(--snow2)"/>
+    <path d="M0 200 V188 C200 175 400 182 600 176 C800 170 900 178 1000 174 V200Z" fill="var(--bg)"/>
+    <line x1="110" y1="182" x2="900" y2="52" stroke="#45628c" stroke-width="2" opacity=".55"/>
+    <g transform="translate(400 133)"><line x1="0" y1="-12" x2="0" y2="0" stroke="#45628c" stroke-width="2"/><rect x="-13" y="0" width="26" height="20" rx="6" fill="#e3456f"/><rect x="-9" y="4" width="18" height="7" rx="2" fill="#dff3ff"/></g>
+    <g transform="translate(720 80)"><line x1="0" y1="-10" x2="0" y2="0" stroke="#45628c" stroke-width="2"/><rect x="-11" y="0" width="22" height="17" rx="5" fill="#2c7be0"/><rect x="-8" y="3" width="16" height="6" rx="2" fill="#dff3ff"/></g>
+    <g fill="#2f6b52" opacity=".85"><path d="M50 190 l12 -36 l12 36z"/><path d="M74 192 l9 -27 l9 27z"/><path d="M928 182 l13 -40 l13 40z"/><path d="M956 186 l9 -28 l9 28z"/></g>
+  </svg>
+</header>
+
+<div class="bar"><div class="wrap">
+  <nav aria-label="ניווט">
+    <a href="#calendar">📅 לוח שנה</a><a href="#hotel">🏨 מלון</a><a href="#drives">🚙 נסיעות</a><a href="#flights">✈️ טיסות</a><a href="#ski">🎿 סקי</a><a href="#acts">🎯 פעילויות</a><a href="#walks">🚶‍♀️ טיולים</a><a href="#budget">💰 תקציב</a><a href="#close">📋 לסגירה</a>
+  </nav>
+  <button class="pack" id="openPack" type="button">🎒 רשימת אריזה <small id="packPct"></small></button>
+</div></div>
+
+<main>
+<section class="s" id="calendar"><div class="wrap">
+  <h2>📅 לוח שנה</h2>
+  <p class="lead">ינואר 2027 · לחיצה על יום פותחת את התוכנית שלו</p>
+  <div class="card">
+    <div class="mh">ינואר 2027</div>
+    <div class="grid" id="days"></div>
+    <div class="leg"><span style="--c:var(--glacier)">ימי סקי</span><span style="--c:var(--slate)">טיסות</span><span style="--c:linear-gradient(135deg,var(--slate) 50%,var(--glacier) 50%)">יום מעבר</span></div>
+  </div>
+  <div class="card dayp" id="dayp">
+    <div class="tabs" id="tabs" role="toolbar" aria-label="ימי החופשה"></div>
+    <h3 id="dTitle"></h3>
+    <p class="dsub" id="dSub"></p>
+    <ol class="ev" id="dEv"></ol>
+  </div>
+</div></section>
+
+<section class="s" id="hotel"><div class="wrap">
+  <h2>🏨 מלון</h2>
+  <p class="lead">מלון אחד · 4 לילות · לחיצה על 📍 פותחת את המלון ב־Google Maps</p>
+  <div class="tl">
+    <div class="pin">🏔️</div>
+    <div class="card hcard">
+      <div class="area">אישגל · מרכז הכפר</div>
+      <div class="hname">Trofana Alpin</div>
+      <div class="dates"><span>19/01 – 23/01</span><span class="pill">4 לילות</span></div>
+      <div class="chips">
+        <span class="hl">⭐ 4 כוכבים</span><span>🛏️ 2 חדרים לשישה</span><span>🍽️ חצי פנסיון</span><span>🧖 ספא וסאונות</span><span>🅿️ חניה</span><span>🎿 קרוב לחנות ההשכרה</span><span>🎫 כרטיס אורח לסקי פס VIP</span><span>🕒 צ׳ק אין 15:00 · צ׳ק אאוט 11:00</span>
+      </div>
+      <p class="mute" style="margin:12px 0 0">Bachweg 14, Ischgl · €4,964 · כ־17,721 ₪</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Trofana+Alpin+Ischgl">📍 פתח במפה</a>
+      <a class="btn alt" href="https://www.tyrol.com/book-your-holiday/hotels/a-trofana-alpin">דף המלון באתר טירול</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="drives"><div class="wrap">
+  <h2>🚙 נסיעות ולוגיסטיקה</h2>
+  <p class="lead">לחיצה על שורה פותחת את כל הפרטים</p>
+  <div class="rows">
+    <details class="row"><summary><div class="dt">19/01<small>שלישי</small></div><div class="rt"><b>✈️ נחיתה בציריך ← השכרת רכב</b><small>שדה התעופה ZRH · 08:40</small></div><span class="tg">▼</span></summary>
+      <div class="more"><ul><li>רכב 4x4 מרווח לשישה עם מזוודות, עם צמיגי חורף</li><li>השכרה 985 CHF (3,800 ₪) · ביטוח מחברה ישראלית $8 ליום (133 ₪)</li><li>שרשראות שלג: לא מתוכנן, בכפוף לתנאי הדרך ולחוק</li></ul></div></details>
+    <details class="row"><summary><div class="dt">19/01<small>שלישי</small></div><div class="rt"><b>שדה התעופה ציריך ← Trofana Alpin</b><small>רכב · כ־3 שעות, תלוי בשלג</small></div><span class="tg">▼</span></summary>
+      <div class="more"><ul><li>אגרות כבישים בדרך – תקציב 150 ₪ · דלק 350 ₪</li><li>בדרך עוצרים בחנות ההשכרה: Ischgl Rent Shop Zentrum, Dorfstraße 52 (08:00–18:00)</li><li>צ׳ק אין במלון מ־15:00 – לבקש כרטיס אורח</li></ul>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Zurich+Airport&destination=Trofana+Alpin+Ischgl">📍 מסלול במפה</a></div></details>
+    <details class="row"><summary><div class="dt">20–22/01<small>רביעי–שישי</small></div><div class="rt"><b>המלון ← הרכבלים ובית הספר לסקי</b><small>ברגל · מרכז אישגל</small></div><span class="tg">▼</span></summary>
+      <div class="more"><ul><li>09:30 הדרכה פרטית לאילון (עד 11:00)</li><li>הדרכה קבוצתית לתמר וליונתן – 4 שעות</li><li>הרכב נשאר בחניית המלון</li></ul></div></details>
+    <details class="row"><summary><div class="dt">23/01<small>שבת</small></div><div class="rt"><b>Trofana Alpin ← שדה התעופה ציריך</b><small>רכב · כ־3 שעות · החזרת רכב לפני טיסת 22:45</small></div><span class="tg">▼</span></summary>
+      <div class="more"><ul><li>צ׳ק אאוט עד 11:00, המזוודות ברכב</li><li>החזרת ציוד בחנות עד 18:00</li><li>לתדלק לפני החזרת הרכב בשדה</li></ul>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Trofana+Alpin+Ischgl&destination=Zurich+Airport">📍 מסלול במפה</a></div></details>
+  </div>
+</div></section>
+
+<section class="s" id="flights"><div class="wrap">
+  <h2>✈️ טיסות</h2>
+  <p class="lead">SWISS · 6 נוסעים · 3 מזוודות · לחיצה על כרטיס פותחת פרטים</p>
+  <div class="rows">
+    <details class="row fl"><summary><div><div class="k">הלוך · שלישי 19/01 <span class="ok">הוזמן</span></div><div class="route">תל אביב ← ציריך</div><div class="tm">05:20 ← 08:40 · 4:20 שעות · ישירה</div></div><span class="tg">▼</span></summary>
+      <div class="more"><ul><li>TLV → ZRH</li><li>3 מזוודות הלוך וחזור</li><li>מחיר כולל לשישה נוסעים, הלוך וחזור: $2,353 (כ־7,826 ₪)</li></ul></div></details>
+    <details class="row fl"><summary><div><div class="k">חזור · שבת 23/01 <span class="ok">הוזמן</span></div><div class="route">ציריך ← תל אביב</div><div class="tm">22:45 ← 03:35 (24/01) · 3:50 שעות · ישירה</div></div><span class="tg">▼</span></summary>
+      <div class="more"><ul><li>ZRH → TLV</li><li>נחיתה ביום ראשון 24/01 בלילה</li></ul></div></details>
+  </div>
+</div></section>
+
+<section class="s" id="ski"><div class="wrap">
+  <h2>🎿 סקי פס, הדרכות וציוד</h2>
+  <p class="lead">5 ימי גלישה במרחב אישגל–סמנאון</p>
+  <div class="two">
+    <div class="card">
+      <h3>🎫 סקי פס VIP <span class="p">4,338 ₪</span></h3>
+      <table>
+        <tr><td>עמית</td><td>€350</td></tr>
+        <tr><td>מושיק · Senior</td><td>€319</td></tr>
+        <tr><td>תמר</td><td>€210</td></tr>
+        <tr><td>יונתן</td><td>€210</td></tr>
+        <tr><td>אילון</td><td>חינם</td></tr>
+        <tr><td>רויטל · Pedestrian</td><td>€126</td></tr>
+      </table>
+      <p class="mute">סה״כ €1,215 · בכפוף לזכאות להנחות · נדרש כרטיס אורח מהמלון. המחירון הרשמי ל־2026/27 עוד לא פורסם.</p>
+      <a class="btn" href="https://www.ischgl.com/en/winter/operating-times-prices/skipass-prices-vip">מחירון VIP</a>
+      <a class="btn alt" href="https://tickets.ischgl.com/en/winter/support/prices">רכישת כרטיסים</a>
+    </div>
+    <div class="card">
+      <h3>🏂 הדרכות 20–22.1 <span class="p">3,510 ₪</span></h3>
+      <table>
+        <tr><th></th><th>תמר ויונתן</th><th>אילון</th></tr>
+        <tr><td>סוג</td><td>קבוצתית</td><td>פרטית</td></tr>
+        <tr><td>ימים</td><td>3</td><td>3</td></tr>
+        <tr><td>שעות ביום</td><td>4</td><td>1.5 · 09:30–11:00</td></tr>
+        <tr><td>שפה</td><td>אנגלית</td><td>אנגלית</td></tr>
+        <tr><td>מחיר</td><td>€494 · 1,764 ₪</td><td>€489 · 1,746 ₪</td></tr>
+      </table>
+      <p class="mute">שדרוג ל־3 שעות פרטיות ביום לאילון: תוספת של כ־1,521 ₪</p>
+      <a class="btn" href="https://www.checkyeti.com/en/winter/austria/ischgl/kids-ski-lessons">הדרכות ילדים באישגל</a>
+    </div>
+    <div class="card">
+      <h3>🎿 השכרת ציוד <span class="p">2,567 ₪</span></h3>
+      <table class="stack">
+        <thead><tr><th>מי</th><th>מגלשיים</th><th>מגפיים</th><th>קסדה</th></tr></thead>
+        <tbody>
+        <tr><td>עמית</td><td>Diamond</td><td>יש</td><td>יש</td></tr>
+        <tr><td>מושיק</td><td>Gold או מקביל</td><td>השכרה</td><td>יש</td></tr>
+        <tr><td>תמר</td><td>נוער</td><td>השכרה</td><td>השכרה</td></tr>
+        <tr><td>יונתן</td><td>נוער</td><td>השכרה</td><td>השכרה</td></tr>
+        <tr><td>אילון</td><td>ילדים</td><td>השכרה</td><td>השכרה</td></tr>
+        </tbody>
+      </table>
+      <p class="mute">Ischgl Rent Shop Zentrum · Dorfstraße 52, במדרחוב ליד מנהרת הכפר · כל יום 08:00–18:00 · 15% הנחה בהזמנה אונליין · ischgl-rent@salner.at</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Ischgl+Rent+Shop+Zentrum+Dorfstra%C3%9Fe+52">📍 פתח במפה</a>
+      <a class="btn alt" href="https://www.tyrol.com/activities/attractions/all-attractions/ischgl-rent-shop-zentrum">החנות באתר טירול</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="acts"><div class="wrap">
+  <h2>🎯 פעילויות</h2>
+  <p class="lead">מה כל אחד עושה, ומה כבר בתקציב</p>
+  <div class="tip">❄️ <b>בהר:</b> נפגשים כל יום בצהריים במסעדה על ההר. ההדרכות של הילדים בבוקר, אחה״צ פנוי לגלישה משפחתית או לספא.</div>
+  <div class="card" id="actList"></div>
+</div></section>
+
+<section class="s" id="walks"><div class="wrap">
+  <h2>🚶‍♀️ טיולים למי שלא גולש</h2>
+  <p class="lead">רעיונות לרויטל, וגם לבוקר רגוע או לערב משפחתי · לא כלולים בתקציב, כדאי לבדוק שעות ומחירים במקום</p>
+  <div class="ideas" id="ideas"></div>
+</div></section>
+
+<section class="s" id="budget"><div class="wrap">
+  <h2>💰 תקציב</h2>
+  <p class="lead">רק הטיסות הוזמנו; השאר הצעות מחיר ואומדנים</p>
+  <div class="card">
+    <div class="tot"><b>43,426 ₪</b><span>לכל המשפחה · 7,238 ₪ בממוצע לאדם</span></div>
+    <div class="minis"><div><b>7,826 ₪</b><span>שולם</span></div><div><b>35,600 ₪</b><span>יתרה</span></div><div><b>45,000 ₪</b><span>יעד עם רזרבה</span></div></div>
+    <div class="bars" id="bars"></div>
+    <p class="mute" style="margin-top:16px">שערים: אירו 3.57 ₪ · דולר 3.326 ₪ · פרנק 3.86 ₪</p>
+  </div>
+</div></section>
+
+<section class="s" id="close"><div class="wrap">
+  <h2>📋 נשאר לסגור</h2>
+  <p class="lead">מה שעוד פתוח · מסמנים כשמזמינים</p>
+  <div class="card">
+    <div class="clh"><span id="clCnt"></span><span id="clSum"></span></div>
+    <div class="big"><i id="clBar" style="display:block;height:100%;border-radius:99px;background:var(--pine)"></i></div>
+    <ul class="cl" id="clList"></ul>
+  </div>
+</div></section>
+</main>
+<footer>⛷️ עמית · רויטל · מושיק · תמר · יונתן · אילון · אישגל 2027 ❄️<br>הסימונים באתר נשמרים במכשיר הזה</footer>
+
+<dialog id="packD" aria-labelledby="pT">
+  <div class="ph"><div class="wrap"><h2 id="pT">🎒 רשימת אריזה</h2><button class="x" id="closePack" type="button" aria-label="סגירה">×</button></div></div>
+  <div class="wrap pb">
+    <div class="pcard">
+      <div class="ovh"><h3>📊 סקירת המשפחה</h3><span id="allCnt"></span></div>
+      <div class="big"><i id="allBar" style="display:block;height:100%;border-radius:99px"></i></div>
+      <div id="ov"></div>
+    </div>
+    <div class="ppl" id="ppl" role="toolbar" aria-label="של מי הרשימה"></div>
+    <div class="pcard">
+      <div class="lh"><span class="e" id="lE"></span><h3 id="gTitle"></h3><span class="cnt" id="gProg"></span></div>
+      <div class="prg"><span>התקדמות</span><b id="gPct"></b></div>
+      <div class="track"><div class="fill" id="gFill"></div><span class="sk" id="gSk">⛷️</span><span class="end">🏔️</span></div>
+      <form class="addr" id="addForm">
+        <input id="addTxt" placeholder="הוסף פריט חדש לרשימה…" aria-label="פריט חדש" autocomplete="off">
+        <select id="addGrp" aria-label="קטגוריה"></select>
+        <button type="submit">+ הוסף</button>
+      </form>
+      <div class="filt" id="filt"></div>
+      <div id="gList"></div>
+      <p class="note"><button class="ib" id="resetGear" type="button" style="width:auto;padding:0 12px;color:var(--mute);text-decoration:underline"></button></p>
+      <p class="note">💾 נשמר במכשיר הזה</p>
+    </div>
+  </div>
+  <div class="toast" id="toast"><span id="toastT"></span><button type="button" id="undo">ביטול</button></div>
+</dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* snow */
+$('snow').innerHTML=Array.from({length:34},(_,i)=>`<i style="right:${(i*29)%100}%;animation-duration:${8+(i*7)%9}s;animation-delay:-${(i*11)%12}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('');
+
+/* countdown */
+const DEP=Date.UTC(2027,0,19,3,20),RET=Date.UTC(2027,0,24,1,35);
+const pad=n=>String(n).padStart(2,'0');
+function setU(ms){const s=Math.max(0,Math.floor(ms/1000));$('cdD').textContent=Math.floor(s/86400);$('cdH').textContent=pad(Math.floor(s%86400/3600));$('cdM').textContent=pad(Math.floor(s%3600/60));$('cdS').textContent=pad(s%60)}
+function tick(){const now=Date.now();
+  if(now>=RET){$('cdLbl').textContent='חזרנו הביתה';$('status').textContent='🏠 ברוכים השבים! איך היה?';setU(0);return}
+  if(now>=DEP){$('cdLbl').textContent='עד הנחיתה בבית · 24 בינואר 03:35';$('status').textContent='⛷️ אנחנו באישגל! גלישה נעימה 🎉';setU(RET-now);return}
+  const d=Math.floor((DEP-now)/864e5);
+  $('status').textContent=d<1?'✈️ יוצאים לדרך! טיסה נעימה 🎉':d<8?'🎒 שבוע אחרון – זמן לארוז!':'⛷️ עוד קצת ועולים על המגלשיים ❄️';
+  setU(DEP-now)}
+tick();setInterval(tick,1000);
+
+/* days */
+const ALL=['עמית','מושיק','רויטל','תמר','יונתן','אילון'];
+const SKI=['עמית','מושיק','תמר','יונתן','אילון'];
+const lessonDay=[
+  {t:'בוקר',b:'ארוחת בוקר במלון',s:'כלולה בחצי פנסיון',w:ALL},
+  {t:'09:30',b:'הדרכה פרטית לאילון',s:'עד 11:00 · שעה וחצי באנגלית',w:['אילון'],k:1},
+  {t:'בוקר',b:'הדרכה קבוצתית לתמר וליונתן',s:'4 שעות באנגלית',w:['תמר','יונתן'],k:1},
+  {t:'בוקר',b:'גלישה חופשית במרחב אישגל–סמנאון',s:'סקי פס VIP',w:['עמית','מושיק']},
+  {t:'בוקר',b:'רכבלים, טיולים וספא',s:'כרטיסיית 5 עליות וירידות',w:['רויטל']},
+  {t:'צהריים',b:'מפגש משפחתי במסעדה על ההר',s:'מרק, צ׳יפס, שוקו – מתקציב הנשנושים',w:ALL},
+  {t:'אחה״צ',b:'גלישה משפחתית / מנוחה',s:'אחרי ההדרכות',w:SKI},
+  {t:'ערב',b:'ספא, סאונה וארוחת ערב במלון',s:'כלולה בחצי פנסיון',w:ALL}];
+const DAYS={
+  19:{n:'שלישי 19.1',h:'יוצאים לדרך',fly:1,ev:[
+    {t:'05:20',b:'המראה מתל אביב לציריך – SWISS',s:'4:20 שעות · 3 מזוודות',w:ALL,k:1},
+    {t:'08:40',b:'נחיתה בציריך (ZRH)',w:ALL},
+    {t:'בוקר',b:'איסוף רכב 4x4 בשדה התעופה',s:'צמיגי חורף · לבדוק תנאי דרך',w:['עמית']},
+    {t:'',b:'נסיעה לאישגל',s:'מוסיפים אגרות כביש בדרך',w:ALL},
+    {t:'צהריים',b:'איסוף ציוד ב־Ischgl Rent Shop Zentrum',s:'Dorfstraße 52 · פתוח 08:00–18:00 · וקניית סקי פס',w:SKI},
+    {t:'15:00',b:'צ׳ק אין ב־Trofana Alpin',s:'Bachweg 14 · לבקש כרטיס אורח לסקי פס VIP · אפשר להשאיר מזוודות קודם',w:ALL},
+    {t:'אחה״צ',b:'גלישה ראשונה – אם מספיקים',w:SKI},
+    {t:'ערב',b:'ארוחת ערב במלון',w:ALL}]},
+  20:{n:'רביעי 20.1',h:'יום הדרכה ראשון',ev:lessonDay},
+  21:{n:'חמישי 21.1',h:'יום הדרכה שני',ev:lessonDay},
+  22:{n:'שישי 22.1',h:'יום הדרכה אחרון',ev:lessonDay.map(e=>e.b.startsWith('רכבלים')?{...e,s:'אפשרות: Silvretta Therme או טיול לסמנאון'}:e)},
+  23:{n:'שבת 23.1',h:'יום סקי אחרון וטיסה הביתה',fly:1,ev:[
+    {t:'11:00',b:'ארוחת בוקר וצ׳ק אאוט עד 11:00',s:'להשאיר מזוודות ברכב',w:ALL},
+    {t:'בוקר',b:'סקי משפחתי',s:'יום גלישה חמישי',w:SKI},
+    {t:'אחה״צ',b:'החזרת ציוד בחנות',s:'עד 18:00',w:SKI},
+    {t:'',b:'נסיעה לציריך והחזרת הרכב',s:'לתדלק לפני ההחזרה',w:ALL},
+    {t:'22:45',b:'המראה מציריך לתל אביב',s:'3:50 שעות',w:ALL,k:1}]},
+  24:{n:'ראשון 24.1',h:'בבית',fly:1,ev:[
+    {t:'03:35',b:'נחיתה בתל אביב',s:'ברוכים השבים',w:ALL,k:1}]}};
+const TRIP=[19,20,21,22,23,24];
+
+const KIND={19:['k-mix','✈️ 05:20','אישגל'],20:['k-ski','⛷️ הדרכות','סקי'],21:['k-ski','⛷️ הדרכות','סקי'],22:['k-ski','⛷️ הדרכות','סקי'],23:['k-mix2','✈️ 22:45','סקי · טיסה'],24:['k-fly','🛬 03:35','נחיתה']};
+const now=new Date();
+const todayIs=now.getFullYear()===2027&&now.getMonth()===0?now.getDate():0;
+let sel=TRIP.includes(todayIs)?todayIs:19;
+function drawCal(){
+  const first=new Date(2027,0,1).getDay();
+  let h=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'].map(d=>`<div class="dow">${d}</div>`).join('')+'<span></span>'.repeat(first);
+  for(let d=1;d<=31;d++){
+    const k=KIND[d],cls=`c ${k?k[0]:''} ${d===sel?'sel':''} ${d===todayIs?'today':''} ${todayIs&&d<todayIs?'past':''}`;
+    h+=k?`<button type="button" class="${cls}" data-d="${d}" aria-label="${DAYS[d].n}"><b>${d}</b><span>${k[1]}</span><span class="lb">${k[2]}</span></button>`:`<div class="${cls}"><b>${d}</b></div>`}
+  $('days').innerHTML=h;
+  $('tabs').innerHTML=TRIP.map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===sel}">${DAYS[d].n}</button>`).join('')}
+function drawDay(){const D=DAYS[sel];$('dTitle').textContent=D.n;$('dSub').textContent=D.h;
+  $('dEv').innerHTML=D.ev.map(e=>`<li class="${e.k?'key':''}"><div class="t">${e.t}</div><div><b>${e.b}</b>${e.s?`<small>${e.s}</small>`:''}<div class="who">${(e.w.length===6?['כולם']:e.w).map(w=>`<em>${w}</em>`).join('')}</div></div></li>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;sel=+b.dataset.d;drawCal();drawDay();if(b.classList.contains('c'))$('dayp').scrollIntoView({block:'start'})});
+drawCal();drawDay();
+
+/* activities */
+const ACTS=[
+ ['🎿','גלישה במרחב אישגל–סמנאון','עמית, מושיק והילדים · 5 ימים','€1,215 לכולם'],
+ ['🏂','הדרכה קבוצתית','תמר ויונתן · 20–22.1 · 4 שעות ביום · אנגלית','€494'],
+ ['🧒','הדרכה פרטית','אילון · 20–22.1 · 09:30–11:00 · אנגלית','€489'],
+ ['🚠','כרטיסיית רכבלים','רויטל · 5 עליות ו־5 ירידות','€126'],
+ ['🍲','מסעדות על ההר','כולם · מפגש צהריים · מרק, צ׳יפס, שוקו','מתוך 1,881 ₪'],
+ ['🧖','ספא וסאונות במלון','כולם · אחרי הגלישה','כלול'],
+ ['🛍️','טיולים וקניות בעיירה','רויטל','—'],
+ ['♨️','Silvretta Therme','אפשרות · לא בתקציב','תוספת'],
+ ['🇨🇭','טיול לסמנאון בשווייץ','אפשרות · לא בתקציב','תוספת']];
+$('actList').innerHTML=ACTS.map(a=>`<div class="act"><span class="e">${a[0]}</span><div><b>${a[1]}</b><small>${a[2]}</small></div><span class="pr">${a[3]}</span></div>`).join('');
+
+
+/* non-ski ideas */
+const IDEAS=[
+ ['🚡','למעלה לאידאלפ','#2c7be0',['רויטל','חצי יום'],'עולים ברכבל Silvretta או Fimba מהכפר לאידאלפ (2,300 מ׳), נוף מטורף ומסעדות הר – המקום הכי נוח להיפגש עם הגולשים בצהריים.','משתמשים בכרטיסיית הרכבלים של רויטל','https://www.ischgl.com/en/winter/off-piste','פעילויות מחוץ למסלולים'],
+ ['🇨🇭','סמנאון – קניות דיוטי פרי','#e3456f',['רויטל','יום מלא'],'"מסלול המבריחים": רכבל לאידאלפ, רכבל כיסאות לוידרג׳וך (2,700 מ׳, הגבול עם שווייץ) ורכבל הקומותיים למטה לסמנאון – כ־40 חנויות דיוטי פרי.','לצאת חזרה עד 14:30 כדי להספיק את הרכבלים · פטור ממכס עד 150 CHF לאדם · לבדוק שהכרטיס מכסה את כל הרכבלים','https://www.ischgl.com/en/activities/touren/12-smuggler-s-tour_tour_101945139','מסלול המבריחים'],
+ ['🥾','הליכת חורף למאתון','#2f8a63',['רויטל','2–3 שעות','קל'],'שביל חורף מטופל ושטוח יחסית לאורך העמק מאישגל לכפר מאתון, ולמי שרוצה עוד – השביל ממשיך עד הכפר גלטיר.','נעלי שלג טובות · עוברים ליד Silvretta Therme','https://ischgl.com/en/winter/off-piste/winter-snow-shoe-hiking/winter-hiking-trails','שבילי הליכה בחורף'],
+ ['🌲','שביל חורף לאֶבֶּנֶה','#2f8a63',['רויטל','קצר','קל'],'הליכה נינוחה שיוצאת מאישגל ועולה בעדינות מעל העמק – מתאים לבוקר רגוע לפני מפגש הצהריים.','','https://ischgl.com/en/winter/off-piste/winter-snow-shoe-hiking/winter-hiking-trails','שבילי הליכה בחורף'],
+ ['♨️','Silvretta Therme','#7d5cf0',['רויטל','כל המשפחה','אחה״צ'],'פארק מים עם עולם סאונות, ובחוץ משטח החלקה על הקרח. מושלם אחרי יום גלישה, עם הילדים.','הנחה של 20% עם סקי פס ל־4 ימים ומעלה – לבדוק שזה חל על הכרטיסים שלכם','https://www.ischgl.com/en/winter/off-piste','פרטים באתר אישגל'],
+ ['🐴','סיור במזחלת סוסים','#c48a1c',['רויטל ומושיק','שעה–שעתיים'],'החוויה הקלאסית של החורף בעמק: סיבוב קצר סביב אישגל או נסיעה ארוכה במעלה העמק עד גלטיר.','להזמין מראש','https://www.ischgl.com/en/winter/off-piste','פעילויות מחוץ למסלולים'],
+ ['🛷','מזחלות בלילה','#e3456f',['כל המשפחה','ערב'],'מסלול מזחלות לילה של 7 ק״מ ו־950 מ׳ ירידה – מהארוכים באלפים. ערב משפחתי בלתי נשכח עם תמר ויונתן.','לבדוק באילו ערבים פתוח ומאיזה גיל מומלץ לאילון','https://www.ischgl.com/en/winter/off-piste','פעילויות מחוץ למסלולים'],
+ ['❄️','הליכה בנעלי שלג','#2c7be0',['רויטל','חצי יום'],'הליכה מודרכת בשלג עמוק, מחוץ לשבילים – שקט מוחלט והרים מסביב.','עדיף עם מדריך מקומי','https://www.ischgl.com/en/winter/off-piste/winter-snow-shoe-hiking','נעלי שלג בעמק'],
+ ['🏛️','אלפינריום בגלטיר','#5c6a80',['רויטל','חצי יום'],'מוזיאון ומרכז תרבות מודרני על ההיסטוריה של העמק, בכפר גלטיר במעלה העמק – טוב ליום מושלג במיוחד.','לבדוק שעות פתיחה','https://cms.ischgl.com/Galtuer.com/en/winter/activities-away-from-slopes','פעילויות בגלטיר']];
+$('ideas').innerHTML=IDEAS.map(([e,n,c,tags,d,tp,url,lt])=>`<div class="idea" style="--c:${c}"><div class="top"><span class="e">${e}</span><h3>${n}</h3></div><div class="tags">${tags.map(t=>`<span>${t}</span>`).join('')}</div><p>${d}</p>${tp?`<p class="tp">💡 ${tp}</p>`:''}<a href="${url}">${lt} ←</a></div>`).join('');
+
+/* budget */
+const B=[['🏨 מלון וחצי פנסיון',17721],['✈️ טיסות ומזוודות',7826,1],['🚙 רכב והוצאות דרך',4433],['🎫 סקי פס ורכבלים',4338],['🏂 הדרכות סקי',3510],['🎿 ציוד סקי',2567],['☕ נשנושים ושתייה',1881],['🛡️ ביטוח נסיעות',1150]];
+$('bars').innerHTML=B.map(([n,v,p])=>`<div class="br ${p?'paid':''}"><span>${n}${p?' ✓':''}</span><div class="tr"><i style="width:${v/B[0][1]*100}%"></i></div><span class="v">${v.toLocaleString('he-IL')} ₪ · ${(v/43426*100).toFixed(1)}%</span></div>`).join('');
+
+/* to close */
+const CL=[['fl','טיסות SWISS לשישה','כולל 3 מזוודות',7826],['ht','מלון Trofana Alpin','חצי פנסיון',17721],['car','רכב שכור 4x4','',3800],['ci','ביטוח רכב','',133],['sp','סקי פס לחמשת הגולשים','',3888],['mp','כרטיס רכבלים לרויטל','',450],['gl','הדרכה קבוצתית','תמר ויונתן',1764],['pl','הדרכה פרטית','אילון',1746],['eq','השכרת ציוד סקי','15% הנחה אונליין',2567],['ti','ביטוח נסיעות וספורט חורף','',1150]];
+const CK='ischgl-close-v1';
+let cl=store.get(CK,{fl:1});
+function drawCl(){const n=CL.filter(c=>cl[c[0]]).length,sum=CL.filter(c=>cl[c[0]]).reduce((a,c)=>a+c[3],0);
+  $('clCnt').textContent=`✓ ${n} מתוך ${CL.length} הוזמנו`;$('clSum').textContent=`${sum.toLocaleString('he-IL')} ₪ סגור`;$('clBar').style.width=n/CL.length*100+'%';
+  $('clList').innerHTML=CL.map(([id,n,s,v])=>`<li class="${cl[id]?'done':''}"><input type="checkbox" id="cl_${id}" data-cl="${id}" ${cl[id]?'checked':''}><label for="cl_${id}"><b>${n}</b>${s?' — '+s:''}</label><span class="am">${v.toLocaleString('he-IL')} ₪</span></li>`).join('')}
+$('clList').addEventListener('change',e=>{const id=e.target.dataset.cl;if(!id)return;if(e.target.checked)cl[id]=1;else delete cl[id];store.set(CK,cl);drawCl()});
+drawCl();
+
+/* packing */
+const GROUPS=['מסמכים','ביגוד סקי','שכבות חמות','ציוד גלישה','ספא ואחרי סקי','טיפוח ובריאות','לטיסה ולרכב','בילוי'];
+const PEOPLE=['משפחתי','עמית','מושיק','רויטל','תמר','יונתן','אילון'];
+const skiWear=[['ביגוד סקי','מעיל סקי'],['ביגוד סקי','מכנסי סקי'],['ביגוד סקי','כפפות סקי + זוג רזרבי'],['ביגוד סקי','גרבי סקי','3 זוגות'],['ביגוד סקי','מחמם צוואר / באף'],['ביגוד סקי','כובע גרב'],
+ ['שכבות חמות','חולצות תרמיות','2'],['שכבות חמות','מכנסיים תרמיים','2'],['שכבות חמות','פליז / שכבת ביניים'],['שכבות חמות','בגדים לערב במלון'],['שכבות חמות','נעליים חמות לעיירה'],['שכבות חמות','פיג׳מה ותחתונים'],
+ ['ציוד גלישה','משקפי סקי'],['ציוד גלישה','משקפי שמש'],['ציוד גלישה','מחממי ידיים'],
+ ['ספא ואחרי סקי','בגד ים'],['ספא ואחרי סקי','כפכפים'],
+ ['טיפוח ובריאות','שפתון הגנה'],['לטיסה ולרכב','דרכון']];
+const kid=[['ציוד גלישה','קסדה – משכירים בחנות','לא לארוז'],['ציוד גלישה','מגפיים – משכירים בחנות','לא לארוז'],['ביגוד סקי','חמישייה / מחמם פנים'],['לטיסה ולרכב','אוזניות'],['לטיסה ולרכב','טאבלט / טלפון + מטען'],['בילוי','משחק קלפים / ספר']];
+const BASE={
+ 'משפחתי':[['מסמכים','כרטיסי טיסה / אפליקציית SWISS'],['מסמכים','רישיון נהיגה + רישיון בינלאומי'],['מסמכים','כרטיס אשראי של הנהג (לרכב)'],['מסמכים','אישור הזמנת מלון'],['מסמכים','פוליסת ביטוח נסיעות וספורט חורף'],['מסמכים','אישור הדרכות סקי'],['מסמכים','אישור הזמנת ציוד'],['מסמכים','אירו ופרנקים במזומן'],
+  ['טיפוח ובריאות','קרם הגנה SPF 50'],['טיפוח ובריאות','קרם לחות'],['טיפוח ובריאות','משככי כאבים ופלסטרים'],['טיפוח ובריאות','מברשות ומשחת שיניים'],
+  ['לטיסה ולרכב','מתאם חשמל (תקע אירופאי)'],['לטיסה ולרכב','סוללה ניידת'],['לטיסה ולרכב','נשנושים לנסיעה'],['לטיסה ולרכב','מנעולים למזוודות'],['לטיסה ולרכב','מחזיק טלפון לרכב / ניווט']],
+ 'עמית':[...skiWear,['ציוד גלישה','קסדה'],['ציוד גלישה','מגפי סקי'],['ציוד גלישה','תיק גב קטן להר'],['לטיסה ולרכב','טלפון + מטען'],['לטיסה ולרכב','משקפי שמש לנהיגה']],
+ 'מושיק':[...skiWear,['ציוד גלישה','קסדה'],['ציוד גלישה','מגפיים – משכירים בחנות','לא לארוז'],['מסמכים','תעודה לזכאות הנחת Senior'],['טיפוח ובריאות','תרופות קבועות'],['לטיסה ולרכב','כרית צוואר לטיסה'],['לטיסה ולרכב','טלפון + מטען']],
+ 'רויטל':[['ביגוד סקי','מעיל חם עמיד למים'],['ביגוד סקי','נעלי שלג'],['ביגוד סקי','כפפות'],['ביגוד סקי','כובע וצעיף'],['שכבות חמות','חולצות תרמיות','2'],['שכבות חמות','פליז / סוודר'],['שכבות חמות','בגדים לערב במלון'],['שכבות חמות','פיג׳מה ותחתונים'],
+  ['ציוד גלישה','משקפי שמש להר'],['ציוד גלישה','כרטיס הרכבלים (Pedestrian)'],['ספא ואחרי סקי','בגד ים','ספא ו־Silvretta Therme'],['ספא ואחרי סקי','כפכפים'],['ספא ואחרי סקי','תיק קטן לטיולים וקניות'],['טיפוח ובריאות','שפתון הגנה'],['טיפוח ובריאות','מוצרי טיפוח'],['לטיסה ולרכב','דרכון'],['לטיסה ולרכב','טלפון + מטען'],['לטיסה ולרכב','כרית צוואר לטיסה']],
+ 'תמר':[...skiWear,...kid],
+ 'יונתן':[...skiWear,...kid],
+ 'אילון':[...skiWear,...kid,['בילוי','צעצוע / בובה לטיסה']]};
+const KEY='ischgl-gear-v2';
+
+const EMO={'משפחתי':'🏠','עמית':'⛷️','מושיק':'👴','רויטל':'🚠','תמר':'👧','יונתן':'👦','אילון':'🧒'};
+const GEMO={'מסמכים':'📄','ביגוד סקי':'🧥','שכבות חמות':'🧣','ציוד גלישה':'🎿','ספא ואחרי סקי':'🧖','טיפוח ובריאות':'🧴','לטיסה ולרכב':'✈️','בילוי':'🎮'};
+const KW=[['דרכון','🛂'],['כרטיס','🎫'],['רישיון','🪪'],['אשראי','💳'],['מזומן','💶'],['ביטוח','🛡️'],['אישור','📄'],['תעודה','📄'],['מעיל','🧥'],['מכנסי','👖'],['כפפות','🧤'],['גרבי','🧦'],['צוואר','🧣'],['צעיף','🧣'],['כובע','🧢'],['חמישייה','🧣'],['חולצות','👕'],['פליז','🧶'],['סוודר','🧶'],['ערב','👗'],['נעלי','🥾'],['נעליים','🥾'],['פיג׳מה','🩳'],['משקפי סקי','🥽'],['משקפי שמש','🕶️'],['מחממי','🔥'],['קסדה','⛑️'],['מגפ','🥾'],['תיק','🎒'],['בגד ים','🩱'],['כפכפים','🩴'],['חלוק','🥋'],['קרם הגנה','☀️'],['שפתון','💄'],['קרם','🧴'],['תרופות','💊'],['משככי','🩹'],['מברשות','🪥'],['מתאם','🔌'],['סוללה','🔋'],['מטען','🔌'],['אוזניות','🎧'],['טאבלט','📱'],['טלפון','📱'],['נשנושים','🍫'],['מנעולים','🔒'],['ניווט','🧭'],['כרית','😴'],['קלפים','🃏'],['ספר','📖'],['צעצוע','🧸'],['טיפוח','🧴']];
+const ie=x=>(KW.find(k=>x.n.includes(k[0]))||[0,GEMO[x.g]||'•'])[1];
+let st=store.get(KEY,null);
+const RENAME={'אבא':'עמית','סבא':'מושיק','אמא':'רויטל','בן 13':'תמר','בן 11':'יונתן','בן 9':'אילון'};
+if(st)for(const o in RENAME)if(st[o]&&!st[RENAME[o]]){st[RENAME[o]]=st[o];delete st[o]}
+if(!st){st={};const old=store.get('ischgl-gear-v1',null);if(old){st['משפחתי']={done:{},extra:old.extra||[],gone:{}};(old.extra||[]).forEach(x=>{if(old.done&&old.done[x.id])st['משפחתי'].done[x.id]=1})}}
+PEOPLE.forEach(p=>{st[p]=st[p]||{done:{},extra:[],gone:{}};st[p].ren=st[p].ren||{}});
+let who=store.get(KEY+'-who','משפחתי');who=RENAME[who]||who;if(!PEOPLE.includes(who))who='משפחתי';
+let filter='הכל',editing=null,lastDel=null,tt=0;
+const itemsOf=p=>[...BASE[p].map((x,i)=>({id:'b'+i,g:x[0],n:st[p].ren['b'+i]||x[1],s:x[2]||''})).filter(x=>!st[p].gone[x.id]),...st[p].extra];
+const countOf=p=>{const its=itemsOf(p);return[its.filter(x=>st[p].done[x.id]).length,its.length]};
+const pct=([a,b])=>b?Math.round(a/b*100):0;
+const save=()=>store.set(KEY,st);
+const SVG_ED='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>';
+const SVG_DL='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
+function drawPack(){
+  const P=st[who],its=itemsOf(who),c=countOf(who),pc=pct(c);
+  let ad=0,at=0;PEOPLE.forEach(p=>{const[a,b]=countOf(p);ad+=a;at+=b});
+  $('packPct').textContent=pct([ad,at])+'%';
+  $('allCnt').textContent=`${pct([ad,at])}% · ${ad}/${at} פריטים`;$('allBar').style.width=pct([ad,at])+'%';
+  $('ov').innerHTML=PEOPLE.map(p=>`<div class="ovr"><span>${EMO[p]} ${p}</span><div class="tr"><i style="width:${pct(countOf(p))}%"></i></div><span class="pc">${pct(countOf(p))}%</span></div>`).join('');
+  $('ppl').innerHTML=PEOPLE.map(p=>`<button type="button" data-p="${p}" aria-pressed="${p===who}"><span class="e">${EMO[p]}</span>${p}<small>${pct(countOf(p))}%</small></button>`).join('');
+  $('lE').textContent=EMO[who];$('gTitle').textContent=who==='משפחתי'?'הרשימה המשפחתית':'רשימת '+who;
+  $('gProg').textContent=`${c[0]} מתוך ${c[1]} פריטים`;$('gPct').textContent=pc+'% הושלם';
+  $('gFill').style.width=pc+'%';$('gSk').style.right=`calc(${pc}% - ${pc/100*24}px)`;
+  const gs=GROUPS.filter(g=>its.some(x=>x.g===g));
+  if(!['הכל','מה חסר',...gs].includes(filter))filter='הכל';
+  $('filt').innerHTML=['הכל','מה חסר',...gs].map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===filter}">${GEMO[f]?GEMO[f]+' ':''}${f}</button>`).join('');
+  $('gList').innerHTML=gs.filter(g=>!GROUPS.includes(filter)||g===filter).map(g=>{
+    const list=its.filter(x=>x.g===g&&(filter!=='מה חסר'||!P.done[x.id]));
+    if(!list.length)return'';
+    return`<div class="gh">${GEMO[g]} ${g}</div>`+list.map(x=>`<div class="it ${P.done[x.id]?'done':''}"><button type="button" class="ck" data-ck="${x.id}" role="checkbox" aria-checked="${!!P.done[x.id]}" aria-label="${esc(x.n)}">${P.done[x.id]?'✓':''}</button><span class="ie">${ie(x)}</span><span class="nm">${editing===x.id?`<input id="edIn" value="${esc(x.n)}" aria-label="עריכת פריט">`:esc(x.n)+(x.s?`<small>${esc(x.s)}</small>`:'')}</span><button type="button" class="ib ed" data-ed="${x.id}" aria-label="עריכה">${SVG_ED}</button><button type="button" class="ib dl" data-x="${x.id}" aria-label="מחיקה">${SVG_DL}</button></div>`).join('')}).join('')||'<p class="note" style="font-size:20px">🎉 הכול ארוז!</p>';
+  $('resetGear').textContent=`ניקוי הסימונים של ${who==='משפחתי'?'הרשימה המשפחתית':who}`;
+  const ei=$('edIn');if(ei){ei.focus();ei.select()}}
+function commitEdit(){const ei=$('edIn');if(!ei||!editing)return;const v=ei.value.trim(),P=st[who];
+  if(v){if(editing[0]==='b')P.ren[editing]=v;else{const x=P.extra.find(x=>x.id===editing);if(x)x.n=v}}
+  editing=null;save();drawPack()}
+$('addGrp').innerHTML=GROUPS.map(g=>`<option>${g}</option>`).join('');
+$('ppl').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;who=b.dataset.p;filter='הכל';editing=null;store.set(KEY+'-who',who);drawPack()});
+$('gList').addEventListener('click',e=>{const P=st[who];let b;
+  if(b=e.target.closest('[data-ck]')){const id=b.dataset.ck;if(P.done[id])delete P.done[id];else P.done[id]=1;save();drawPack();return}
+  if(b=e.target.closest('[data-ed]')){if(editing===b.dataset.ed)commitEdit();else{commitEdit();editing=b.dataset.ed;drawPack()}return}
+  if(b=e.target.closest('[data-x]')){const id=b.dataset.x;lastDel={p:who,id,done:!!P.done[id],x:id[0]==='b'?null:P.extra.find(x=>x.id===id),i:P.extra.findIndex(x=>x.id===id)};
+    if(id[0]==='b')P.gone[id]=1;else P.extra=P.extra.filter(x=>x.id!==id);delete P.done[id];save();drawPack();
+    const it=itemsOf(who);$('toastT').textContent='הפריט נמחק';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)}});
+$('gList').addEventListener('keydown',e=>{if(e.target.id!=='edIn')return;if(e.key==='Enter'){e.preventDefault();commitEdit()}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();editing=null;drawPack()}});
+$('gList').addEventListener('focusout',e=>{if(e.target.id==='edIn'&&!(e.relatedTarget&&e.relatedTarget.dataset.ed))commitEdit()});
+$('undo').addEventListener('click',()=>{if(!lastDel)return;const P=st[lastDel.p];if(lastDel.x)P.extra.splice(Math.max(0,lastDel.i),0,lastDel.x);else delete P.gone[lastDel.id];if(lastDel.done)P.done[lastDel.id]=1;lastDel=null;save();$('toast').classList.remove('on');drawPack()});
+$('filt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;drawPack()}});
+$('addForm').addEventListener('submit',e=>{e.preventDefault();const n=$('addTxt').value.trim();if(!n)return;st[who].extra.push({id:'u'+Date.now(),g:$('addGrp').value,n,s:''});$('addTxt').value='';save();drawPack()});
+$('resetGear').addEventListener('click',()=>{st[who].done={};save();drawPack()});
+const dlg=$('packD');
+function openPack(){drawPack();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');try{history.replaceState(null,'','#pack')}catch(e){}}
+function closePack(){commitEdit();dlg.close?dlg.close():dlg.removeAttribute('open');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+$('openPack').addEventListener('click',openPack);
+$('closePack').addEventListener('click',closePack);
+dlg.addEventListener('cancel',e=>{e.preventDefault();closePack()});
+if(location.hash==='#pack')openPack();
+drawPack();
+}
+</script>
+</body>
+</html>
