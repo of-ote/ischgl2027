@@ -1,0 +1,3 @@
+{"main_module":"worker.js","compatibility_date":"2025-11-01",
+ "bindings":[{"type":"durable_object_namespace","name":"GEAR","class_name":"Gear"}],
+ "migrations":{"new_tag":"v1","new_sqlite_classes":["Gear"]}}
