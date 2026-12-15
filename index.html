@@ -303,13 +303,44 @@ dialog#packD::backdrop{background:#0a1426aa}
 .d7 .tt{font-weight:700;direction:ltr;font-size:15px}.d7 .tt small{color:var(--mute);font-weight:500}
 .d7 .sn{font-size:13px;color:var(--glacier);font-weight:700;min-height:18px;margin-top:2px}
 .wnote{color:var(--mute);font-size:14px;margin:10px 0 0}
-.syncst{margin:6px 0 10px;font-size:13px;color:var(--mute);font-weight:600}.syncst.ok{color:#2f8a63}.syncst.off{color:#c48a1c}
+.syncst{margin:6px 0 10px;font-size:13px;color:var(--mute);font-weight:600}.syncst.sok{color:#2f8a63}.syncst.soff{color:#c48a1c}
 .places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
 .pl{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px;text-decoration:none;color:inherit;min-height:72px}
 .pl:hover,.pl:focus-visible{border-color:var(--glacier)}
 .pl .e{font-size:30px;flex:none;width:44px;text-align:center}
 .pl b{display:block;font-size:16px}.pl small{color:var(--mute);font-size:14px;display:block}
 .pl .go{margin-inline-start:auto;flex:none;font-size:13px;font-weight:700;color:var(--glacier)}
+/* expenses + journal */
+.fld{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:12px 16px;min-height:52px}
+.fld:focus-visible,.chip:focus-visible{outline:3px solid var(--glacier);outline-offset:2px}
+.spg{display:grid;gap:16px}@media (min-width:1000px){.spg{grid-template-columns:1fr 1fr}.spg .wide{grid-column:1/-1}}
+.expf,.jrf{display:grid;gap:12px}
+.amtrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.amtrow input{font-size:24px;font-weight:700;direction:ltr;text-align:right}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;font-weight:600;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true],.chip[aria-checked=true]{background:var(--glacier);border-color:var(--glacier);color:#fff}
+button.btn{border:0;width:100%;font:inherit;font-weight:700;cursor:pointer}button.btn:disabled{opacity:.6}
+.bl{margin-top:14px}.bl .h{display:flex;justify-content:space-between;font-size:15px;font-weight:600;gap:8px}
+.bl .tr{height:12px;background:var(--sky2);border-radius:99px;overflow:hidden;margin-top:6px}.bl .tr i{display:block;height:100%;background:var(--glacier);border-radius:99px}
+.bl.over .tr i{background:#e3456f}.bl small{color:var(--mute)}
+.dayh{font-weight:800;margin:16px 0 6px;color:var(--mute);font-size:15px}
+.er{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.er .e{font-size:22px;flex:none}.er .n{flex:1}.er .n small{display:block;color:var(--mute);font-size:13px}
+.er .a{font-weight:700;text-align:left;direction:ltr;flex:none}.er .a small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.del{border:0;background:none;color:var(--mute);font:inherit;font-size:14px;min-height:44px;min-width:44px;cursor:pointer;border-radius:12px}
+.del.sure{background:#e3456f;color:#fff;padding:0 10px}
+.phb{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--line);border-radius:18px;min-height:52px;cursor:pointer;font-weight:700;color:var(--glacier)}
+.phb:focus-within{outline:3px solid var(--glacier)}
+.jprev{max-width:100%;max-height:220px;border-radius:18px;object-fit:cover;justify-self:start}
+.jday{margin-top:18px}.jday h3{margin:0 0 10px}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.je{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.je img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sky2);display:block}
+.je .b{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.je .w{font-weight:800}.je p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.je .f{display:flex;justify-content:space-between;align-items:center;margin-top:auto;color:var(--mute);font-size:13px}
+.empty{color:var(--mute);text-align:center;padding:18px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -354,7 +385,7 @@ dialog#packD::backdrop{background:#0a1426aa}
 
 <div class="bar"><div class="wrap">
   <nav aria-label="ניווט">
-    <a href="#calendar">📅 לוח שנה</a><a href="#weather">❄️ מזג אוויר</a><a href="#hotel">🏨 מלון</a><a href="#drives">🚙 נסיעות</a><a href="#flights">✈️ טיסות</a><a href="#ski">🎿 סקי</a><a href="#acts">🎯 פעילויות</a><a href="#walks">🚶‍♀️ טיולים</a><a href="#map">🗺️ מפה</a><a href="#budget">💰 תקציב</a><a href="#close">📋 לסגירה</a>
+    <a href="#calendar">📅 לוח שנה</a><a href="#weather">❄️ מזג אוויר</a><a href="#hotel">🏨 מלון</a><a href="#drives">🚙 נסיעות</a><a href="#flights">✈️ טיסות</a><a href="#ski">🎿 סקי</a><a href="#acts">🎯 פעילויות</a><a href="#walks">🚶‍♀️ טיולים</a><a href="#map">🗺️ מפה</a><a href="#budget">💰 תקציב</a><a href="#spend">💶 הוצאות</a><a href="#close">📋 לסגירה</a><a href="#journal">📔 יומן</a>
   </nav>
   <button class="pack" id="openPack" type="button">🎒 רשימת אריזה <small id="packPct"></small></button>
 </div></div>
@@ -528,6 +559,31 @@ dialog#packD::backdrop{background:#0a1426aa}
   </div>
 </div></section>
 
+<section class="s" id="spend"><div class="wrap">
+  <h2>💶 הוצאות בחופשה</h2>
+  <p class="lead">כל מי ששילם מכניס כאן את הסכום · מתעדכן אצל כל המשפחה</p>
+  <div class="spg">
+    <div class="card">
+      <form class="expf" id="expForm">
+        <div class="amtrow">
+          <input class="fld" id="expAmt" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="0" required aria-label="סכום">
+          <select class="fld" id="expCur" aria-label="מטבע"><option value="EUR">€ אירו</option><option value="CHF">CHF פרנק</option><option value="ILS">₪ שקל</option></select>
+        </div>
+        <div class="chips2" id="expCats" role="radiogroup" aria-label="סוג ההוצאה"></div>
+        <input class="fld" id="expNote" maxlength="200" placeholder="על מה? למשל: שוקו וצ׳יפס באידאלפ (לא חובה)">
+        <button class="btn" type="submit" style="margin-top:0">הוספת הוצאה</button>
+        <p class="syncst" id="expSt" style="margin:0"></p>
+      </form>
+    </div>
+    <div class="card">
+      <div class="tot"><span>הוצאנו בחופשה</span><b id="expTot">0 ₪</b></div>
+      <div id="expBars"></div>
+      <p class="wnote">שערים: אירו 3.57 ₪ · פרנק 3.86 ₪</p>
+    </div>
+    <div class="card wide"><h3 style="margin-top:0">כל ההוצאות</h3><div id="expList"></div></div>
+  </div>
+</div></section>
+
 <section class="s" id="close"><div class="wrap">
   <h2>📋 נשאר לסגור</h2>
   <p class="lead">מה שעוד פתוח · מסמנים כשמזמינים</p>
@@ -538,7 +594,24 @@ dialog#packD::backdrop{background:#0a1426aa}
   </div>
 </div></section>
 </main>
-<footer>⛷️ עמית · רויטל · מושיק · תמר · יונתן · אילון · אישגל 2027 ❄️<br>הסימונים באתר נשמרים במכשיר הזה</footer>
+<section class="s" id="journal"><div class="wrap">
+  <h2>📔 יומן החופשה</h2>
+  <p class="lead">כל ערב כל אחד כותב משפט על היום ומעלה תמונה אחת · ככה נבנה אלבום של כל החופשה</p>
+  <div class="card">
+    <form class="jrf" id="jrForm">
+      <div class="chips2" id="jrWho" role="radiogroup" aria-label="מי כותב"></div>
+      <select class="fld" id="jrDay" aria-label="איזה יום"></select>
+      <textarea class="fld" id="jrText" rows="3" maxlength="1000" placeholder="מה היה הכי כיף היום?"></textarea>
+      <label class="phb">📷 <span id="jrPhL">הוספת תמונה</span><input type="file" accept="image/*" id="jrPh" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+      <img class="jprev" id="jrPrev" alt="התמונה שנבחרה" hidden>
+      <button class="btn" type="submit" id="jrSend" style="margin-top:0">שמירה ביומן</button>
+      <p class="syncst" id="jrSt" style="margin:0"></p>
+    </form>
+  </div>
+  <div id="jrList"></div>
+</div></section>
+
+<footer>⛷️ עמית · רויטל · מושיק · תמר · יונתן · אילון · אישגל 2027 ❄️<br>רשימת האריזה, ההוצאות והיומן משותפים לכל המשפחה</footer>
 
 <dialog id="packD" aria-labelledby="pT">
   <div class="ph"><div class="wrap"><h2 id="pT">🎒 רשימת אריזה</h2><button class="x" id="closePack" type="button" aria-label="סגירה">×</button></div></div>
@@ -738,7 +811,7 @@ function applyOps(people,ops){for(const p in ops){const d=ops[p],P=(people[p]=pe
   for(const m of['done','gone'])for(const k in d[m]||{}){if(d[m][k])P[m][k]=1;else delete P[m][k]}
   for(const k in d.ren||{}){if(d.ren[k])P.ren[k]=d.ren[k];else delete P.ren[k]}
   for(const k in d.ex||{}){const i=P.extra.findIndex(e=>e.id===k),x=d.ex[k];if(x===null){if(i>=0)P.extra.splice(i,1)}else{const it={id:k,g:x.g,n:x.n,s:x.s||''};if(i>=0)P.extra[i]=it;else P.extra.push(it)}}}}
-function syncSt(ok){const e=$('syncSt');if(!e)return;e.className='syncst '+(ok?'ok':'off');
+function syncSt(ok){const e=$('syncSt');if(!e)return;e.className='syncst '+(ok?'sok':'soff');
   e.textContent=ok?'☁️ מסונכרן – כל המשפחה רואה את אותם סימונים':'📴 אין חיבור כרגע – הסימונים נשמרים בטלפון ויסתנכרנו כשיחזור החיבור'}
 async function sync(){if(syncBusy){syncAgain=true;return}syncBusy=true;
   try{const sent=clone(st),ops=diffAll(base,sent),has=Object.keys(ops).length;
@@ -856,6 +929,88 @@ const PL=[
  ['🛷','מסלול מזחלות הלילה','7 ק״מ ו־950 מ׳ ירידה','Rodelbahn Ischgl']];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('places').innerHTML=PL.map(([e,n,d,q])=>`<a class="pl" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}"><span class="e">${e}</span><span><b>${esc(n)}</b><small>${esc(d)}</small></span><span class="go">📍 מפה</span></a>`).join('');
+}
+</script>
+<script>
+{
+const API='https://ischgl-sync.family-oren123.workers.dev';
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const post=(p,b)=>fetch(API+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const get=p=>fetch(API+p,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const nis=n=>Math.round(n).toLocaleString('he-IL')+' ₪';
+const st=(id,ok,msg)=>{const e=$(id);e.className='syncst '+(ok?'sok':'soff');e.textContent=msg};
+function twoStep(btn,go){if(btn.classList.contains('sure')){go();return}btn.classList.add('sure');btn.textContent='למחוק?';setTimeout(()=>{btn.classList.remove('sure');btn.textContent='🗑️'},3000)}
+
+/* expenses */
+const RATE={EUR:3.57,CHF:3.86,ILS:1},SYM={EUR:'€',CHF:'CHF ',ILS:'₪'};
+const CATS=[['אוכל ושתייה','☕'],['דלק וחניה','⛽'],['קניות','🛍️'],['פעילויות','🎟️'],['בריאות','💊'],['אחר','📦']];
+const CE=Object.fromEntries(CATS);
+let exp=ls.get('ischgl-exp',[]),cat=CATS[0][0];
+$('expCur').value=ls.get('ischgl-exp-cur','EUR');
+function drawCats(){$('expCats').innerHTML=CATS.map(([c,e])=>`<button type="button" class="chip" role="radio" aria-checked="${c===cat}" data-c="${c}">${e} ${c}</button>`).join('')}
+$('expCats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;drawCats()}});
+function drawExp(){
+  const v=x=>x.amt*RATE[x.cur],tot=exp.reduce((a,x)=>a+v(x),0),by=c=>exp.filter(x=>x.cat===c).reduce((a,x)=>a+v(x),0);
+  $('expTot').textContent=nis(tot);
+  const other=tot-by('אוכל ושתייה')-by('דלק וחניה');
+  const bars=[['☕ אוכל ושתייה על ההר',by('אוכל ושתייה'),1881,'מתקציב הנשנושים'],['⛽ דלק וחניה',by('דלק וחניה'),500,'דלק ואגרות בתקציב'],['🛍️ כל השאר',other,1574,'מהרזרבה עד 45,000 ₪']];
+  $('expBars').innerHTML=bars.map(([n,s,b,l])=>`<div class="bl${s>b?' over':''}"><div class="h"><span>${n}</span><span><bdi>${nis(s)}</bdi> <small>מתוך <bdi>${nis(b)}</bdi></small></span></div><div class="tr"><i style="width:${Math.min(100,s/b*100)}%"></i></div><small>${s>b?'חרגנו ב־'+nis(s-b):'נשארו '+nis(b-s)} ${l}</small></div>`).join('');
+  if(!exp.length){$('expList').innerHTML='<p class="empty">עוד אין הוצאות. ההוצאה הראשונה שתוכנס תופיע כאן.</p>';return}
+  const days={};[...exp].sort((a,b)=>b.t-a.t).forEach(x=>{const d=new Date(x.t),k=d.toDateString();(days[k]=days[k]||{d,l:[]}).l.push(x)});
+  $('expList').innerHTML=Object.values(days).map(({d,l})=>`<div class="dayh">${DN[d.getDay()]} ${d.getDate()}/${d.getMonth()+1} · ${nis(l.reduce((a,x)=>a+v(x),0))}</div>`+l.map(x=>`<div class="er"><span class="e">${CE[x.cat]||'📦'}</span><span class="n">${esc(x.note||x.cat)}<small>${esc(x.cat)} · ${new Date(x.t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}</small></span><span class="a">${SYM[x.cur]}${x.amt}${x.cur!=='ILS'?`<small>${nis(v(x))}</small>`:''}</span><button type="button" class="del" data-del="${esc(x.id)}" aria-label="מחיקה">🗑️</button></div>`).join('')).join('');
+}
+let pendingExp=ls.get('ischgl-exp-pending',[]);
+async function syncExp(){
+  try{while(pendingExp.length){const o=pendingExp[0];exp=await post('/exp',o);pendingExp.shift();ls.set('ischgl-exp-pending',pendingExp)}
+    exp=await get('/exp');ls.set('ischgl-exp',exp);st('expSt',true,'☁️ מסונכרן עם כל המשפחה')}
+  catch(e){st('expSt',false,'📴 אין חיבור – ההוצאה נשמרה בטלפון ותישלח כשיחזור החיבור')}
+  drawExp()}
+function queueExp(o){pendingExp.push(o);ls.set('ischgl-exp-pending',pendingExp);
+  if(o.op==='add')exp.push(o.x);else exp=exp.filter(x=>x.id!==o.id);ls.set('ischgl-exp',exp);drawExp();syncExp()}
+$('expForm').addEventListener('submit',e=>{e.preventDefault();const amt=parseFloat($('expAmt').value);if(!(amt>0))return;
+  const cur=$('expCur').value;ls.set('ischgl-exp-cur',cur);
+  queueExp({op:'add',x:{id:uid(),t:Date.now(),amt:Math.round(amt*100)/100,cur,cat,note:$('expNote').value.trim()}});
+  $('expAmt').value='';$('expNote').value='';$('expAmt').focus()});
+$('expList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)twoStep(b,()=>queueExp({op:'del',id:b.dataset.del}))});
+drawCats();drawExp();syncExp();
+
+/* journal */
+const PPL=[['עמית','⛷️'],['מושיק','👴'],['רויטל','🚠'],['תמר','👧'],['יונתן','👦'],['אילון','🧒']];
+const PE=Object.fromEntries(PPL);
+const TRIP=['2027-01-19','2027-01-20','2027-01-21','2027-01-22','2027-01-23'];
+const dl=k=>{const d=new Date(k+'T12:00');return`יום ${TRIP.indexOf(k)+1} · ${DN[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`};
+let jr=ls.get('ischgl-jr',[]),me=ls.get('ischgl-me','עמית'),photo=null;
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+$('jrDay').innerHTML=TRIP.map(k=>`<option value="${k}">${dl(k)}</option>`).join('');
+$('jrDay').value=TRIP.includes(today)?today:TRIP[0];
+function drawWho(){$('jrWho').innerHTML=PPL.map(([p,e])=>`<button type="button" class="chip" role="radio" aria-checked="${p===me}" data-w="${p}">${e} ${p}</button>`).join('')}
+$('jrWho').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){me=b.dataset.w;ls.set('ischgl-me',me);drawWho()}});
+function drawJr(){
+  if(!jr.length){$('jrList').innerHTML='<p class="empty">היומן עוד ריק. בערב הראשון בחופשה כל אחד יכתוב כאן משפט על היום.</p>';return}
+  $('jrList').innerHTML=TRIP.filter(k=>jr.some(x=>x.day===k)).map(k=>`<div class="jday"><h3>${dl(k)}</h3><div class="jgrid">`+
+    jr.filter(x=>x.day===k).sort((a,b)=>a.t-b.t).map(x=>`<article class="je">${x.ph?`<img loading="lazy" src="${x.local||API+'/ph/'+encodeURIComponent(x.id)}" alt="תמונה של ${esc(x.who)}">`:''}<div class="b"><div class="w">${PE[x.who]||''} ${esc(x.who)}</div>${x.text?`<p>${esc(x.text)}</p>`:''}<div class="f"><span>${new Date(x.t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}</span><button type="button" class="del" data-jdel="${esc(x.id)}" aria-label="מחיקה">🗑️</button></div></div></article>`).join('')+'</div></div>').join('');
+}
+async function syncJr(){try{const l=await get('/jr');const pend=jr.filter(x=>x.pending);jr=[...l,...pend.filter(p=>!l.some(x=>x.id===p.id))];ls.set('ischgl-jr',jr.map(({local,...x})=>x));drawJr()}catch(e){}}
+function shrink(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight,m=1280,sc=Math.min(1,m/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.82,d=c.toDataURL('image/jpeg',q);while(d.length>700000&&q>.4){q-=.12;d=c.toDataURL('image/jpeg',q)}res(d)};
+  img.onerror=()=>{URL.revokeObjectURL(u);rej()};img.src=u})}
+$('jrPh').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('jrPhL').textContent='מכין את התמונה…';
+  try{photo=await shrink(f);$('jrPrev').src=photo;$('jrPrev').hidden=false;$('jrPhL').textContent='החלפת התמונה'}catch(err){photo=null;$('jrPhL').textContent='לא הצלחנו לפתוח את התמונה – נסו אחרת'}});
+$('jrForm').addEventListener('submit',async e=>{e.preventDefault();const text=$('jrText').value.trim();if(!text&&!photo){$('jrText').focus();return}
+  const x={id:uid(),t:Date.now(),day:$('jrDay').value,who:me,text,photo:photo||undefined};
+  $('jrSend').disabled=true;$('jrSend').textContent='שומר…';
+  try{jr=await post('/jr',{op:'add',x});ls.set('ischgl-jr',jr);$('jrText').value='';photo=null;$('jrPrev').hidden=true;$('jrPh').value='';$('jrPhL').textContent='הוספת תמונה';st('jrSt',true,'✓ נשמר ביומן – כל המשפחה רואה');drawJr()}
+  catch(err){st('jrSt',false,'📴 לא הצלחנו לשמור – בדקו את החיבור ונסו שוב. מה שכתבתם נשאר כאן.')}
+  $('jrSend').disabled=false;$('jrSend').textContent='שמירה ביומן'});
+$('jrList').addEventListener('click',e=>{const b=e.target.closest('[data-jdel]');if(b)twoStep(b,async()=>{try{jr=await post('/jr',{op:'del',id:b.dataset.jdel});ls.set('ischgl-jr',jr);drawJr()}catch(err){}})});
+drawWho();drawJr();syncJr();
+setInterval(()=>{if(!document.hidden){syncExp();syncJr()}},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncExp();syncJr()}});
 }
 </script>
 </body>
