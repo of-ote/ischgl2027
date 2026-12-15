@@ -304,6 +304,12 @@ dialog#packD::backdrop{background:#0a1426aa}
 .d7 .sn{font-size:13px;color:var(--glacier);font-weight:700;min-height:18px;margin-top:2px}
 .wnote{color:var(--mute);font-size:14px;margin:10px 0 0}
 .syncst{margin:6px 0 10px;font-size:13px;color:var(--mute);font-weight:600}.syncst.ok{color:#2f8a63}.syncst.off{color:#c48a1c}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.pl{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px;text-decoration:none;color:inherit;min-height:72px}
+.pl:hover,.pl:focus-visible{border-color:var(--glacier)}
+.pl .e{font-size:30px;flex:none;width:44px;text-align:center}
+.pl b{display:block;font-size:16px}.pl small{color:var(--mute);font-size:14px;display:block}
+.pl .go{margin-inline-start:auto;flex:none;font-size:13px;font-weight:700;color:var(--glacier)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -348,7 +354,7 @@ dialog#packD::backdrop{background:#0a1426aa}
 
 <div class="bar"><div class="wrap">
   <nav aria-label="ניווט">
-    <a href="#calendar">📅 לוח שנה</a><a href="#weather">❄️ מזג אוויר</a><a href="#hotel">🏨 מלון</a><a href="#drives">🚙 נסיעות</a><a href="#flights">✈️ טיסות</a><a href="#ski">🎿 סקי</a><a href="#acts">🎯 פעילויות</a><a href="#walks">🚶‍♀️ טיולים</a><a href="#budget">💰 תקציב</a><a href="#close">📋 לסגירה</a>
+    <a href="#calendar">📅 לוח שנה</a><a href="#weather">❄️ מזג אוויר</a><a href="#hotel">🏨 מלון</a><a href="#drives">🚙 נסיעות</a><a href="#flights">✈️ טיסות</a><a href="#ski">🎿 סקי</a><a href="#acts">🎯 פעילויות</a><a href="#walks">🚶‍♀️ טיולים</a><a href="#map">🗺️ מפה</a><a href="#budget">💰 תקציב</a><a href="#close">📋 לסגירה</a>
   </nav>
   <button class="pack" id="openPack" type="button">🎒 רשימת אריזה <small id="packPct"></small></button>
 </div></div>
@@ -493,6 +499,16 @@ dialog#packD::backdrop{background:#0a1426aa}
   <p class="lead">מה כל אחד עושה, ומה כבר בתקציב</p>
   <div class="tip">❄️ <b>בהר:</b> אילון בהדרכה 09:30–11:00, תמר ויונתן 10:30–12:30 ו־13:30–15:30. בהפסקה 12:30–13:30 כולם נפגשים לצהריים במסעדה על ההר.</div>
   <div class="card" id="actList"></div>
+</div></section>
+
+<section class="s" id="map"><div class="wrap">
+  <h2>🗺️ המקומות שלנו באישגל</h2>
+  <p class="lead">לחיצה על מקום פותחת אותו ב־Google Maps, ומשם אפשר לבקש הוראות הגעה</p>
+  <div class="places" id="places"></div>
+  <div class="btns" style="grid-template-columns:1fr 1fr">
+    <a class="btn" href="https://www.ischgl.com/en/winter/silvretta-arena/piste-map">מפת המסלולים הרשמית</a>
+    <a class="btn alt" href="https://www.ischgl.com/en/winter/silvretta-arena/open-facilities">מה פתוח היום על ההר</a>
+  </div>
 </div></section>
 
 <section class="s" id="walks"><div class="wrap">
@@ -825,6 +841,22 @@ Promise.all([q(1377),q(2300)]).then(([v,m])=>{
   document.getElementById('wxNote').textContent='אפשר לבדוק בדוח השלג הרשמי או במצלמות.';
 });
 })();
+</script>
+<script>
+{
+const PL=[
+ ['🏨','Trofana Alpin – המלון','Bachweg 14','Hotel Trofana Alpin, Bachweg 14, 6561 Ischgl'],
+ ['🎿','Ischgl Rent Shop Zentrum','השכרת הציוד · Dorfstraße 52 · 08:00–18:00','Ischgl Rent Shop Zentrum, Dorfstraße 52, 6561 Ischgl'],
+ ['🚡','Silvrettabahn – רכבל','משרד של Skischule Ischgl ליד תחנת העמק','Silvrettabahn Talstation, Ischgl'],
+ ['🚠','Pardatschgratbahn – רכבל','גם כאן משרד של Skischule Ischgl','Pardatschgratbahn Talstation, Ischgl'],
+ ['🚠','Fimbabahn – רכבל','עוד דרך לעלות לאידאלפ','Fimbabahn Talstation, Ischgl'],
+ ['🏔️','אידאלפ','2,300 מ׳ · מסעדות, מפגש בצהריים, משרד בית הספר','Idalp, Ischgl'],
+ ['♨️','Silvretta Therme','בריכות, סאונות והחלקה על קרח','Silvretta Therme Ischgl'],
+ ['🇨🇭','סמנאון','קניות דיוטי פרי בשווייץ','Samnaun Dorf, Switzerland'],
+ ['🛷','מסלול מזחלות הלילה','7 ק״מ ו־950 מ׳ ירידה','Rodelbahn Ischgl']];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('places').innerHTML=PL.map(([e,n,d,q])=>`<a class="pl" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}"><span class="e">${e}</span><span><b>${esc(n)}</b><small>${esc(d)}</small></span><span class="go">📍 מפה</span></a>`).join('');
+}
 </script>
 </body>
 </html>
