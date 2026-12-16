@@ -467,10 +467,10 @@ button.btn{border:0;width:100%;font:inherit;font-weight:700;cursor:pointer}butto
   <h2>✈️ טיסות</h2>
   <p class="lead">SWISS · 6 נוסעים · 3 מזוודות · לחיצה על כרטיס פותחת פרטים</p>
   <div class="rows">
-    <details class="row fl"><summary><div class="sm"><div><div class="k">הלוך · שלישי 19/01 <span class="ok">הוזמן</span></div><div class="route">תל אביב ← ציריך</div><div class="tm">05:20 ← 08:40 · 4:20 שעות · ישירה</div></div><span class="tg">▼</span></div></summary>
-      <div class="more"><ul><li>TLV → ZRH</li><li>3 מזוודות הלוך וחזור</li><li>מחיר כולל לשישה נוסעים, הלוך וחזור: $2,353 (כ־7,826 ₪)</li></ul></div></details>
-    <details class="row fl"><summary><div class="sm"><div><div class="k">חזור · שבת 23/01 <span class="ok">הוזמן</span></div><div class="route">ציריך ← תל אביב</div><div class="tm">22:45 ← 03:35 (24/01) · 3:50 שעות · ישירה</div></div><span class="tg">▼</span></div></summary>
-      <div class="more"><ul><li>ZRH → TLV</li><li>נחיתה ביום ראשון 24/01 בלילה</li></ul></div></details>
+    <details class="row fl"><summary><div class="sm"><div><div class="k">הלוך · שלישי 19/01 · <bdi dir="ltr">LX 257</bdi> <span class="ok">הוזמן</span></div><div class="route">תל אביב ← ציריך</div><div class="tm">05:20 ← 08:40 · 4:20 שעות · ישירה</div></div><span class="tg">▼</span></div></summary>
+      <div class="more"><ul><li>טיסה <span dir="ltr">LX 257</span> · TLV → ZRH</li><li>מספר הטיסה לפי לוח הזמנים של SWISS לשעות האלה – כדאי לוודא מול הכרטיס</li><li>3 מזוודות הלוך וחזור</li><li>מחיר כולל לשישה נוסעים, הלוך וחזור: $2,353 (כ־7,826 ₪)</li></ul></div></details>
+    <details class="row fl"><summary><div class="sm"><div><div class="k">חזור · שבת 23/01 · <bdi dir="ltr">LX 256</bdi> <span class="ok">הוזמן</span></div><div class="route">ציריך ← תל אביב</div><div class="tm">22:45 ← 03:35 (24/01) · 3:50 שעות · ישירה</div></div><span class="tg">▼</span></div></summary>
+      <div class="more"><ul><li>טיסה <span dir="ltr">LX 256</span> · ZRH → TLV</li><li>מספר הטיסה לפי לוח הזמנים של SWISS לשעות האלה – כדאי לוודא מול הכרטיס</li><li>נחיתה ביום ראשון 24/01 בלילה</li></ul></div></details>
   </div>
 </div></section>
 
@@ -678,7 +678,7 @@ const lessonDay=[
   {t:'ערב',b:'ספא, סאונה וארוחת ערב במלון',s:'כלולה בחצי פנסיון',w:ALL}];
 const DAYS={
   19:{n:'שלישי 19.1',h:'יוצאים לדרך',fly:1,ev:[
-    {t:'05:20',b:'המראה מתל אביב לציריך – SWISS',s:'4:20 שעות · 3 מזוודות',w:ALL,k:1},
+    {t:'05:20',b:'המראה מתל אביב לציריך – SWISS LX 257',s:'4:20 שעות · 3 מזוודות',w:ALL,k:1},
     {t:'08:40',b:'נחיתה בציריך (ZRH)',w:ALL},
     {t:'בוקר',b:'איסוף רכב 4x4 בשדה התעופה',s:'צמיגי חורף · לבדוק תנאי דרך',w:['עמית']},
     {t:'',b:'נסיעה לאישגל',s:'מוסיפים אגרות כביש בדרך',w:ALL},
@@ -694,7 +694,7 @@ const DAYS={
     {t:'בוקר',b:'סקי משפחתי',s:'יום גלישה חמישי',w:SKI},
     {t:'אחה״צ',b:'החזרת ציוד בחנות',s:'עד 18:00',w:SKI},
     {t:'',b:'נסיעה לציריך והחזרת הרכב',s:'לתדלק לפני ההחזרה',w:ALL},
-    {t:'22:45',b:'המראה מציריך לתל אביב',s:'3:50 שעות',w:ALL,k:1}]},
+    {t:'22:45',b:'המראה מציריך לתל אביב – SWISS LX 256',s:'3:50 שעות',w:ALL,k:1}]},
   24:{n:'ראשון 24.1',h:'בבית',fly:1,ev:[
     {t:'03:35',b:'נחיתה בתל אביב',s:'ברוכים השבים',w:ALL,k:1}]}};
 const TRIP=[19,20,21,22,23,24];
